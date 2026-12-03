@@ -1,0 +1,2845 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX PULSE // AKTAU — Maximalist Gym, 54 Classes & AI Coach</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        void: '#070709',
+                        surface: '#101116',
+                        surfaceLight: '#191B24',
+                        lime: '#D4FF00',
+                        cyber: '#00F0FF',
+                        solar: '#FF8A00',
+                        crimson: '#FF2A5F',
+                        violetPulse: '#B84DFF',
+                    },
+                    boxShadow: {
+                        brutal: '6px 6px 0px #FFFFFF',
+                        brutalLime: '6px 6px 0px #D4FF00',
+                        brutalCyber: '6px 6px 0px #00F0FF',
+                        brutalSolar: '6px 6px 0px #FF8A00',
+                        brutalSm: '3px 3px 0px #FFFFFF',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #070709;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .brutal-grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        .btn-brutal {
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+        }
+        .btn-brutal:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px #FFFFFF;
+        }
+        .btn-brutal:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #FFFFFF;
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 28s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        input[type="range"] {
+            accent-color: #D4FF00;
+            cursor: pointer;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #101116;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #2C3040;
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #D4FF00;
+        }
+    </style>
+</head>
+<body class="bg-void text-slate-100 brutal-grid-bg selection:bg-lime selection:text-void">
+
+    <!-- ===================================================================== -->
+    <!-- 1. CLEAN HEADER (NO TOP NAVIGATION TABS NEXT TO LANGUAGE SWITCHER)   -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-void/95 backdrop-blur-md border-b-2 border-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-lime text-void border-2 border-white shadow-brutalSm flex items-center justify-center font-display font-black text-xl tracking-tighter group-hover:bg-cyber transition-colors">
+                    A//P
+                </div>
+                <div class="leading-none">
+                    <div class="font-display font-black text-base sm:text-xl tracking-tight text-white">
+                        APEX PULSE <span class="text-lime">// AKTAU</span>
+                    </div>
+                    <div class="font-mono text-[10px] sm:text-xs text-zinc-400 mt-0.5" data-i18n="brand_sub">
+                        24/7 • 54 ЗАНЯТИЯ • БАССЕЙН 25М • СПА
+                    </div>
+                </div>
+            </a>
+
+            <!-- Right Controls: Language Switcher (RU / KZ / EN), My Bookings (QR), Book Now -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <!-- Language Toggle -->
+                <div class="flex items-center bg-surface border-2 border-white rounded-xl p-0.5" role="group" aria-label="Language Switcher">
+                    <button type="button" id="lang-btn-ru" onclick="setLanguage('ru')" class="lang-btn px-2.5 py-1 rounded-lg font-mono text-xs font-extrabold transition-colors">
+                        RU
+                    </button>
+                    <button type="button" id="lang-btn-kz" onclick="setLanguage('kz')" class="lang-btn px-2.5 py-1 rounded-lg font-mono text-xs font-extrabold transition-colors">
+                        KZ
+                    </button>
+                    <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="lang-btn px-2.5 py-1 rounded-lg font-mono text-xs font-extrabold transition-colors">
+                        EN
+                    </button>
+                </div>
+
+                <!-- My Bookings (QR) Button -->
+                <button type="button" onclick="toggleBookingsDrawer(true)" class="btn-brutal bg-surface hover:bg-surfaceLight text-white font-mono text-xs font-bold px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border-2 border-white flex items-center gap-1.5">
+                    <span>🎫</span>
+                    <span class="hidden md:inline" data-i18n="nav_bookings">Мои записи (QR)</span>
+                    <span class="md:hidden">QR</span>
+                    <span id="bookings-count-badge" class="bg-cyber text-void font-mono text-[11px] font-black px-1.5 py-0.5 rounded-md">0</span>
+                </button>
+
+                <!-- Book Now Button -->
+                <button type="button" onclick="openBookingModal()" class="btn-brutal bg-lime hover:bg-cyber text-void font-display font-black text-xs sm:text-sm uppercase px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl border-2 border-white shadow-brutalSm">
+                    <span data-i18n="nav_book">Записаться</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. MAXIMALIST HERO SECTION                                            -->
+    <!-- ===================================================================== -->
+    <section id="top" class="relative pt-8 pb-12 sm:pt-12 sm:pb-16 border-b-2 border-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Hero Copy -->
+            <div class="lg:col-span-7 space-y-5">
+                <div class="inline-flex items-center gap-2 bg-surface border-2 border-lime text-lime font-mono text-xs font-bold px-3.5 py-1.5 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-lime animate-ping"></span>
+                    <span data-i18n="hero_badge">АКТАУ • 17 МКР, ЗД. 48 • РАБОТАЕМ 24/7</span>
+                </div>
+
+                <h1 id="hero-headline" class="font-display font-black text-4xl sm:text-6xl xl:text-7xl tracking-tight leading-[0.98] uppercase text-white">
+                    ТВОЙ РИТМ. ТВОЯ СИЛА. БЕЗ ГРАНИЦ.
+                </h1>
+
+                <p class="text-zinc-300 text-sm sm:text-lg max-w-2xl leading-relaxed" data-i18n="hero_sub">
+                    Мощный спортивный хаб в Актау: 54 направления в 6 категориях, олимпийский бассейн 25 метров, пилатес на реформерах, восточные единоборства, турецкий хаммам и умный подбор целей по вашим параметрам.
+                </p>
+
+                <!-- Primary CTAs -->
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
+                    <button type="button" onclick="openBookingModal()" class="btn-brutal bg-lime hover:bg-cyber text-void font-display font-black text-sm sm:text-base uppercase px-6 py-3.5 rounded-2xl border-2 border-white shadow-brutalLime">
+                        <span data-i18n="hero_cta_primary">Записаться + QR-пропуск</span>
+                    </button>
+                    <button type="button" onclick="scrollToSection('#ai-builder')" class="btn-brutal bg-surface hover:bg-surfaceLight text-cyber font-display font-extrabold text-sm sm:text-base uppercase px-5 py-3.5 rounded-2xl border-2 border-cyber">
+                        <span data-i18n="hero_cta_ai">AI-подбор по росту и весу</span>
+                    </button>
+                    <button type="button" onclick="scrollToSection('#schedule')" class="btn-brutal bg-surface hover:bg-surfaceLight text-white font-mono text-xs sm:text-sm font-bold px-4 py-3.5 rounded-2xl border-2 border-zinc-600 hover:border-white">
+                        <span data-i18n="hero_cta_schedule">Расписание (378 слотов/нед)</span>
+                    </button>
+                </div>
+
+                <!-- Hero KPI Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                    <div class="bg-surface border-2 border-white rounded-2xl p-3.5 shadow-brutalSm">
+                        <div class="font-display font-black text-2xl sm:text-3xl text-lime">54</div>
+                        <div class="font-mono text-[11px] text-zinc-400 uppercase mt-0.5" data-i18n="kpi_classes">Дисциплины</div>
+                    </div>
+                    <div class="bg-surface border-2 border-white rounded-2xl p-3.5 shadow-brutalSm">
+                        <div class="font-display font-black text-2xl sm:text-3xl text-cyber">6</div>
+                        <div class="font-mono text-[11px] text-zinc-400 uppercase mt-0.5" data-i18n="kpi_zones">Тематических зон</div>
+                    </div>
+                    <div class="bg-surface border-2 border-white rounded-2xl p-3.5 shadow-brutalSm">
+                        <div class="font-display font-black text-2xl sm:text-3xl text-solar">1 800 ₸</div>
+                        <div class="font-mono text-[11px] text-zinc-400 uppercase mt-0.5" data-i18n="kpi_dropin">Разовый вход</div>
+                    </div>
+                    <div class="bg-surface border-2 border-white rounded-2xl p-3.5 shadow-brutalSm">
+                        <div class="font-display font-black text-2xl sm:text-3xl text-violetPulse">24/7</div>
+                        <div class="font-mono text-[11px] text-zinc-400 uppercase mt-0.5" data-i18n="kpi_hours">Доступ в клуб</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Interactive Club Spotlight Card -->
+            <div class="lg:col-span-5">
+                <div class="bg-surface border-2 border-white rounded-3xl p-5 sm:p-6 shadow-brutal relative overflow-hidden">
+                    <div class="flex items-center justify-between gap-2 pb-4 border-b border-zinc-800">
+                        <span class="font-mono text-xs font-extrabold uppercase text-cyber" data-i18n="spot_tag">LIVE CLUB SNAPSHOT // AKTAU</span>
+                        <span class="bg-lime text-void font-mono text-[11px] font-black px-2.5 py-0.5 rounded-full">OPEN 24/7</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 my-4">
+                        <div class="bg-void border border-zinc-800 rounded-2xl p-3.5">
+                            <div class="font-mono text-[11px] text-zinc-400" data-i18n="spot_pool_lbl">Бассейн 25м (6 дорожек)</div>
+                            <div class="font-display font-black text-xl text-cyber mt-1">+28.0°C</div>
+                            <div class="font-mono text-[11px] text-lime mt-0.5" data-i18n="spot_pool_sub">Озон + UV очистка</div>
+                        </div>
+                        <div class="bg-void border border-zinc-800 rounded-2xl p-3.5">
+                            <div class="font-mono text-[11px] text-zinc-400" data-i18n="spot_spa_lbl">Хаммам и Сауна</div>
+                            <div class="font-display font-black text-xl text-solar mt-1">45°C / 92°C</div>
+                            <div class="font-mono text-[11px] text-zinc-300 mt-0.5" data-i18n="spot_spa_sub">Восстановление и СПА</div>
+                        </div>
+                        <div class="bg-void border border-zinc-800 rounded-2xl p-3.5">
+                            <div class="font-mono text-[11px] text-zinc-400" data-i18n="spot_combat_lbl">Бойцовский зал и Татами</div>
+                            <div class="font-display font-black text-xl text-crimson mt-1">9 видов</div>
+                            <div class="font-mono text-[11px] text-zinc-300 mt-0.5" data-i18n="spot_combat_sub">Бокс, ММА, Каратэ, Дзюдо</div>
+                        </div>
+                        <div class="bg-void border border-zinc-800 rounded-2xl p-3.5">
+                            <div class="font-mono text-[11px] text-zinc-400" data-i18n="spot_pilates_lbl">Пилатес и Реформер</div>
+                            <div class="font-display font-black text-xl text-violetPulse mt-1">16 станций</div>
+                            <div class="font-mono text-[11px] text-zinc-300 mt-0.5" data-i18n="spot_pilates_sub">Осанка, кор, гибкость</div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Jump Links inside Hero Card -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2">
+                        <button type="button" onclick="scrollToSection('#catalog')" class="bg-surfaceLight hover:bg-lime text-white hover:text-void font-mono text-xs font-bold py-2 px-3 rounded-xl border border-zinc-700 transition-colors text-center" data-i18n="jump_catalog">
+                            54 Занятия
+                        </button>
+                        <button type="button" onclick="scrollToSection('#schedule')" class="bg-surfaceLight hover:bg-cyber text-white hover:text-void font-mono text-xs font-bold py-2 px-3 rounded-xl border border-zinc-700 transition-colors text-center" data-i18n="jump_schedule">
+                            Расписание
+                        </button>
+                        <button type="button" onclick="scrollToSection('#pricing')" class="col-span-2 sm:col-span-1 bg-surfaceLight hover:bg-solar text-white hover:text-void font-mono text-xs font-bold py-2 px-3 rounded-xl border border-zinc-700 transition-colors text-center" data-i18n="jump_pricing">
+                            Цены от 6 900 ₸
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MAXIMALIST MARQUEE TICKER                                          -->
+    <!-- ===================================================================== -->
+    <div class="bg-lime text-void border-b-2 border-white py-2.5 overflow-hidden select-none">
+        <div class="marquee-track font-display font-black text-xs sm:text-sm uppercase tracking-wider">
+            <span class="mx-4">⚡ APEX PULSE AKTAU</span>
+            <span class="mx-4">•</span>
+            <span class="mx-4">54 ДИСЦИПЛИНЫ (СИЛА, ЕДИНОБОРСТВА, БАССЕЙН 25М, ПИЛАТЕС, ЙОГА, СПА)</span>
+            <span class="mx-4">•</span>
+            <span class="mx-4">АБОНЕМЕНТЫ ОТ 6 900 ₸/МЕС</span>
+            <span class="mx-4">•</span>
+            <span class="mx-4">РАЗОВЫЙ ВХОД 1 800 ₸</span>
+            <span class="mx-4">•</span>
+            <span class="mx-4">МГНОВЕННЫЙ QR-ПРОПУСК</span>
+            <span class="mx-4">•</span>
+            <span class="mx-4">⚡ APEX PULSE AKTAU</span>
+            <span class="mx-4">•</span>
+            <span class="mx-4">54 ДИСЦИПЛИНЫ (СИЛА, ЕДИНОБОРСТВА, БАССЕЙН 25М, ПИЛАТЕС, ЙОГА, СПА)</span>
+            <span class="mx-4">•</span>
+            <span class="mx-4">АБОНЕМЕНТЫ ОТ 6 900 ₸/МЕС</span>
+            <span class="mx-4">•</span>
+            <span class="mx-4">РАЗОВЫЙ ВХОД 1 800 ₸</span>
+            <span class="mx-4">•</span>
+            <span class="mx-4">МГНОВЕННЫЙ QR-ПРОПУСК</span>
+            <span class="mx-4">•</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. 54-SESSION CATALOG ACROSS 6 CATEGORIES (9 DISCIPLINES EACH)       -->
+    <!-- ===================================================================== -->
+    <section id="catalog" class="py-12 sm:py-16 border-b-2 border-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <div class="font-mono text-xs font-extrabold uppercase text-lime" data-i18n="cat_kicker">01 // ПОЛНЫЙ КАТАЛОГ ДИСЦИПЛИН</div>
+                    <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight mt-1" data-i18n="cat_title">
+                        54 ЗАНЯТИЯ В 6 КАТЕГОРИЯХ
+                    </h2>
+                </div>
+                <div class="font-mono text-xs text-zinc-400">
+                    <span data-i18n="cat_shown">Показано занятий:</span> <strong id="catalog-count-label" class="text-lime text-sm">54</strong> / 54
+                </div>
+            </div>
+
+            <!-- Category Tabs + Live Search -->
+            <div class="bg-surface border-2 border-white rounded-2xl p-3 sm:p-4 mb-6 space-y-3">
+                <div id="catalog-category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <input
+                            type="text"
+                            id="catalog-search-input"
+                            oninput="renderCatalog()"
+                            data-i18n-placeholder="cat_search_ph"
+                            placeholder="Поиск по 54 занятиям: бокс, реформер, кроль, хаммам, йога, табата..."
+                            class="w-full bg-void text-white font-mono text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-zinc-700 focus:border-lime focus:outline-none"
+                        >
+                    </div>
+                    <button type="button" onclick="resetCatalogFilters()" class="bg-surfaceLight hover:bg-zinc-700 text-zinc-200 font-mono text-xs font-bold px-4 py-2.5 rounded-xl border border-zinc-600 transition-colors shrink-0" data-i18n="reset_filters">
+                        Сбросить фильтр
+                    </button>
+                </div>
+            </div>
+
+            <!-- 54 Workouts Grid -->
+            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Rendered dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. INTERACTIVE AI GOAL BUILDER (HEIGHT, WEIGHT, GOAL, BMI, KCAL)      -->
+    <!-- ===================================================================== -->
+    <section id="ai-builder" class="py-12 sm:py-16 border-b-2 border-white bg-surface/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="mb-6">
+                <div class="font-mono text-xs font-extrabold uppercase text-cyber" data-i18n="ai_kicker">02 // УМНЫЙ КОНСТРУКТОР ЦЕЛИ</div>
+                <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight mt-1" data-i18n="ai_title">
+                    ПОДБОР ПРОГРАММЫ ПО РОСТУ, ВЕСУ И ЗАДАЧЕ
+                </h2>
+                <p class="text-zinc-300 text-sm sm:text-base mt-2 max-w-3xl" data-i18n="ai_desc">
+                    Укажите рост, текущий и желаемый вес, возраст, уровень подготовки и цель — калькулятор мгновенно рассчитает ИМТ, калорийность, ориентировочный срок и подберет подходящие тренировки клуба.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Controls -->
+                <div class="lg:col-span-7 bg-surface border-2 border-white rounded-3xl p-5 sm:p-6 shadow-brutal space-y-5">
+                    <!-- Gender & Level -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-mono text-xs font-bold uppercase text-zinc-400 mb-2" data-i18n="ai_gender_lbl">Пол</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" id="gender-btn-male" onclick="setAiGender('male')" class="py-2 px-3 rounded-xl font-mono text-xs font-extrabold border-2 transition-colors">
+                                    ♂ <span data-i18n="ai_male">Мужчина</span>
+                                </button>
+                                <button type="button" id="gender-btn-female" onclick="setAiGender('female')" class="py-2 px-3 rounded-xl font-mono text-xs font-extrabold border-2 transition-colors">
+                                    ♀ <span data-i18n="ai_female">Женщина</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-mono text-xs font-bold uppercase text-zinc-400 mb-2" data-i18n="ai_level_lbl">Уровень подготовки</label>
+                            <select id="ai-level-select" onchange="calculateAiPlan()" class="w-full bg-void text-white font-mono text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border-2 border-zinc-700 focus:border-cyber focus:outline-none">
+                                <option value="beginner" data-i18n="ai_lvl_beg">Новичок (0–6 мес)</option>
+                                <option value="intermediate" selected data-i18n="ai_lvl_int">Средний (6–24 мес)</option>
+                                <option value="advanced" data-i18n="ai_lvl_adv">Продвинутый (2+ лет)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Sliders: Height, Current Weight, Target Weight, Age -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Height -->
+                        <div class="bg-void border border-zinc-800 rounded-2xl p-3.5">
+                            <div class="flex justify-between items-center font-mono text-xs mb-2">
+                                <span class="text-zinc-400 uppercase" data-i18n="ai_height_lbl">Рост</span>
+                                <span id="ai-height-val" class="text-lime font-extrabold text-sm">175 см</span>
+                            </div>
+                            <input type="range" id="ai-height-slider" min="140" max="215" value="175" oninput="calculateAiPlan()" class="w-full">
+                        </div>
+
+                        <!-- Current Weight -->
+                        <div class="bg-void border border-zinc-800 rounded-2xl p-3.5">
+                            <div class="flex justify-between items-center font-mono text-xs mb-2">
+                                <span class="text-zinc-400 uppercase" data-i18n="ai_weight_lbl">Текущий вес</span>
+                                <span id="ai-weight-val" class="text-cyber font-extrabold text-sm">82 кг</span>
+                            </div>
+                            <input type="range" id="ai-weight-slider" min="40" max="160" value="82" oninput="calculateAiPlan()" class="w-full">
+                        </div>
+
+                        <!-- Target Weight -->
+                        <div class="bg-void border border-zinc-800 rounded-2xl p-3.5">
+                            <div class="flex justify-between items-center font-mono text-xs mb-2">
+                                <span class="text-zinc-400 uppercase" data-i18n="ai_target_lbl">Желаемый вес</span>
+                                <span id="ai-target-val" class="text-solar font-extrabold text-sm">74 кг</span>
+                            </div>
+                            <input type="range" id="ai-target-slider" min="40" max="160" value="74" oninput="calculateAiPlan()" class="w-full">
+                        </div>
+
+                        <!-- Age -->
+                        <div class="bg-void border border-zinc-800 rounded-2xl p-3.5">
+                            <div class="flex justify-between items-center font-mono text-xs mb-2">
+                                <span class="text-zinc-400 uppercase" data-i18n="ai_age_lbl">Возраст</span>
+                                <span id="ai-age-val" class="text-violetPulse font-extrabold text-sm">28 лет</span>
+                            </div>
+                            <input type="range" id="ai-age-slider" min="14" max="75" value="28" oninput="calculateAiPlan()" class="w-full">
+                        </div>
+                    </div>
+
+                    <!-- Goal Selector Buttons -->
+                    <div>
+                        <label class="block font-mono text-xs font-bold uppercase text-zinc-400 mb-2" data-i18n="ai_goal_lbl">Главная цель тренировки</label>
+                        <div id="ai-goal-buttons" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                            <!-- Rendered dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Calculated Output & Recommended Classes -->
+                <div class="lg:col-span-5 bg-surface border-2 border-lime rounded-3xl p-5 sm:p-6 shadow-brutalLime space-y-4">
+                    <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                        <span class="font-mono text-xs font-extrabold uppercase text-lime" data-i18n="ai_res_header">ПЕРСОНАЛЬНЫЙ РАСЧЕТ</span>
+                        <span id="ai-bmi-badge" class="bg-cyber text-void font-mono text-xs font-black px-3 py-1 rounded-full">ИМТ: 26.8</span>
+                    </div>
+
+                    <div id="ai-status-text" class="text-xs sm:text-sm text-zinc-200 bg-void border border-zinc-800 rounded-2xl p-3.5 leading-relaxed">
+                        <!-- Rendered dynamically -->
+                    </div>
+
+                    <!-- Metrics Grid -->
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div class="bg-void border border-zinc-800 rounded-2xl p-3 text-center">
+                            <div class="font-mono text-[10px] text-zinc-400 uppercase" data-i18n="ai_m_kcal">Ккал / день</div>
+                            <div id="ai-res-kcal" class="font-display font-black text-lg sm:text-xl text-lime mt-0.5">2 150</div>
+                        </div>
+                        <div class="bg-void border border-zinc-800 rounded-2xl p-3 text-center">
+                            <div class="font-mono text-[10px] text-zinc-400 uppercase" data-i18n="ai_m_weeks">Срок цели</div>
+                            <div id="ai-res-weeks" class="font-display font-black text-lg sm:text-xl text-cyber mt-0.5">10 нед</div>
+                        </div>
+                        <div class="bg-void border border-zinc-800 rounded-2xl p-3 text-center">
+                            <div class="font-mono text-[10px] text-zinc-400 uppercase" data-i18n="ai_m_freq">В неделю</div>
+                            <div id="ai-res-freq" class="font-display font-black text-lg sm:text-xl text-solar mt-0.5">4× / нед</div>
+                        </div>
+                    </div>
+
+                    <!-- Recommended Workouts -->
+                    <div>
+                        <div class="font-mono text-xs font-bold uppercase text-zinc-300 mb-2" data-i18n="ai_rec_title">Рекомендуемые занятия в APEX PULSE:</div>
+                        <div id="ai-recommended-list" class="space-y-2">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. DAILY SCHEDULE GENERATOR (54 SLOTS PER DAY / 378 PER WEEK)         -->
+    <!-- ===================================================================== -->
+    <section id="schedule" class="py-12 sm:py-16 border-b-2 border-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <div class="font-mono text-xs font-extrabold uppercase text-solar" data-i18n="sch_kicker">03 // ЖИВОЕ РАСПИСАНИЕ</div>
+                    <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight mt-1" data-i18n="sch_title">
+                        54 СЛОТА В ДЕНЬ (378 В НЕДЕЛЮ)
+                    </h2>
+                </div>
+                <div class="font-mono text-xs text-zinc-300 bg-surface border border-zinc-700 px-3.5 py-2 rounded-xl">
+                    <span data-i18n="sch_found">Найдено слотов:</span> <strong id="schedule-count-label" class="text-solar">54</strong>
+                </div>
+            </div>
+
+            <!-- Schedule Controls: Days, Time of Day, Category -->
+            <div class="bg-surface border-2 border-white rounded-2xl p-4 mb-6 space-y-4">
+                <!-- Day Tabs -->
+                <div id="schedule-day-tabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Time Block & Category Filter -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-zinc-800">
+                    <div id="schedule-time-tabs" class="flex flex-wrap gap-2">
+                        <!-- Rendered dynamically -->
+                    </div>
+
+                    <select id="schedule-cat-select" onchange="renderSchedule()" class="bg-void text-white font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl border-2 border-zinc-700 focus:border-solar focus:outline-none">
+                        <option value="all" data-i18n="filter_all_cats">Все 6 категорий</option>
+                        <option value="strength" data-i18n="cat_strength">Железо и Сила</option>
+                        <option value="combat" data-i18n="cat_combat">Единоборства и Бой</option>
+                        <option value="aquatics" data-i18n="cat_aquatics">Бассейн 25м и Вода</option>
+                        <option value="mindbody" data-i18n="cat_mindbody">Пилатес, Йога и Растяжка</option>
+                        <option value="cardio" data-i18n="cat_cardio">Кардио, Танцы и Функционал</option>
+                        <option value="recovery" data-i18n="cat_recovery">Восстановление и СПА</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Schedule Slots Grid -->
+            <div id="schedule-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+                <!-- Rendered dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. AFFORDABLE AKTAU PRICING (1 / 3 / 12 MONTHS + DROP-IN & 8-PACK)   -->
+    <!-- ===================================================================== -->
+    <section id="pricing" class="py-12 sm:py-16 border-b-2 border-white bg-surface/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+                <div>
+                    <div class="font-mono text-xs font-extrabold uppercase text-lime" data-i18n="prc_kicker">04 // ЧЕСТНЫЕ ЦЕНЫ В АКТАУ</div>
+                    <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight mt-1" data-i18n="prc_title">
+                        АБОНЕМЕНТЫ И РАЗОВЫЕ ВИЗИТЫ
+                    </h2>
+                </div>
+
+                <!-- Billing Period Toggle (1 / 3 / 12 Months) -->
+                <div class="inline-flex bg-surface border-2 border-white rounded-2xl p-1 self-start lg:self-auto">
+                    <button type="button" id="period-btn-1" onclick="setBillingPeriod(1)" class="period-btn px-4 py-2 rounded-xl font-mono text-xs font-extrabold transition-colors" data-i18n="period_1">
+                        1 месяц
+                    </button>
+                    <button type="button" id="period-btn-3" onclick="setBillingPeriod(3)" class="period-btn px-4 py-2 rounded-xl font-mono text-xs font-extrabold transition-colors" data-i18n="period_3">
+                        3 месяца (-15%)
+                    </button>
+                    <button type="button" id="period-btn-12" onclick="setBillingPeriod(12)" class="period-btn px-4 py-2 rounded-xl font-mono text-xs font-extrabold transition-colors" data-i18n="period_12">
+                        12 месяцев (-30%)
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3 Main Membership Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Plan 1: START -->
+                <div class="bg-surface border-2 border-white rounded-3xl p-6 shadow-brutal flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs font-extrabold uppercase text-zinc-400">PLAN 01</span>
+                            <span class="bg-surfaceLight text-zinc-200 font-mono text-[11px] font-bold px-3 py-1 rounded-full border border-zinc-700" data-i18n="p1_badge">БАЗОВЫЙ СТАРТ</span>
+                        </div>
+                        <h3 class="font-display font-black text-2xl sm:text-3xl uppercase text-white mt-3">START</h3>
+                        <p class="text-xs sm:text-sm text-zinc-400 mt-1" data-i18n="p1_desc">Тренажерный зал со свободными весами и кардиозоной в дневное и утреннее время.</p>
+
+                        <div class="my-5 p-4 bg-void border border-zinc-800 rounded-2xl">
+                            <div class="flex items-baseline gap-2">
+                                <span id="price-start" class="font-display font-black text-3xl sm:text-4xl text-lime">9 900 ₸</span>
+                                <span class="font-mono text-xs text-zinc-400" data-i18n="per_month">/ мес</span>
+                            </div>
+                            <div id="total-start" class="font-mono text-xs text-zinc-400 mt-1">Итого за 1 мес: 9 900 ₸</div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-200 mb-6">
+                            <li class="flex items-center gap-2"><span class="text-lime font-bold">✓</span> <span data-i18n="p1_f1">Тренажерный зал + кардиозона</span></li>
+                            <li class="flex items-center gap-2"><span class="text-lime font-bold">✓</span> <span data-i18n="p1_f2">Вводный инструктаж с тренером</span></li>
+                            <li class="flex items-center gap-2"><span class="text-lime font-bold">✓</span> <span data-i18n="p1_f3">Электронный QR-пропуск в приложении</span></li>
+                            <li class="flex items-center gap-2"><span class="text-lime font-bold">✓</span> <span data-i18n="p1_f4">Доступ с 06:00 до 17:00 ежедневно</span></li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="openBookingModal({ planName: 'START' })" class="btn-brutal w-full bg-white hover:bg-lime text-void font-display font-black text-sm uppercase py-3.5 rounded-2xl border-2 border-void" data-i18n="select_plan">
+                        Выбрать тариф
+                    </button>
+                </div>
+
+                <!-- Plan 2: ALL INCLUSIVE -->
+                <div class="bg-surface border-2 border-lime rounded-3xl p-6 shadow-brutalLime flex flex-col justify-between relative">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs font-extrabold uppercase text-lime">PLAN 02 // HIT</span>
+                            <span class="bg-lime text-void font-mono text-[11px] font-black px-3 py-1 rounded-full" data-i18n="p2_badge">МАКСИМУМ 24/7</span>
+                        </div>
+                        <h3 class="font-display font-black text-2xl sm:text-3xl uppercase text-lime mt-3">ALL INCLUSIVE</h3>
+                        <p class="text-xs sm:text-sm text-zinc-300 mt-1" data-i18n="p2_desc">Все 54 занятия, бассейн 25м, реформер-пилатес, единоборства и хаммам без ограничений 24/7.</p>
+
+                        <div class="my-5 p-4 bg-void border border-lime/50 rounded-2xl">
+                            <div class="flex items-baseline gap-2">
+                                <span id="price-all" class="font-display font-black text-3xl sm:text-4xl text-lime">19 000 ₸</span>
+                                <span class="font-mono text-xs text-zinc-400" data-i18n="per_month">/ мес</span>
+                            </div>
+                            <div id="total-all" class="font-mono text-xs text-cyber mt-1">Итого за 1 мес: 19 000 ₸</div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-100 mb-6">
+                            <li class="flex items-center gap-2"><span class="text-lime font-bold">✓</span> <span data-i18n="p2_f1">Все 54 направления групповых и зальных тренировок</span></li>
+                            <li class="flex items-center gap-2"><span class="text-lime font-bold">✓</span> <span data-i18n="p2_f2">Олимпийский бассейн 25м (+28°C) и аквазона</span></li>
+                            <li class="flex items-center gap-2"><span class="text-lime font-bold">✓</span> <span data-i18n="p2_f3">Пилатес на реформерах, йога и бойцовский зал</span></li>
+                            <li class="flex items-center gap-2"><span class="text-lime font-bold">✓</span> <span data-i18n="p2_f4">Турецкий хаммам, сауна и доступ 24/7</span></li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="openBookingModal({ planName: 'ALL INCLUSIVE' })" class="btn-brutal w-full bg-lime hover:bg-cyber text-void font-display font-black text-sm uppercase py-3.5 rounded-2xl border-2 border-white" data-i18n="select_plan">
+                        Выбрать тариф
+                    </button>
+                </div>
+
+                <!-- Plan 3: PRO + COACH -->
+                <div class="bg-surface border-2 border-cyber rounded-3xl p-6 shadow-brutalCyber flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs font-extrabold uppercase text-cyber">PLAN 03</span>
+                            <span class="bg-cyber text-void font-mono text-[11px] font-black px-3 py-1 rounded-full" data-i18n="p3_badge">С ТРЕНЕРОМ</span>
+                        </div>
+                        <h3 class="font-display font-black text-2xl sm:text-3xl uppercase text-white mt-3">PRO + COACH</h3>
+                        <p class="text-xs sm:text-sm text-zinc-400 mt-1" data-i18n="p3_desc">Полный доступ 24/7 ко всем зонам клуба плюс 10 персональных тренировок и разбор питания.</p>
+
+                        <div class="my-5 p-4 bg-void border border-zinc-800 rounded-2xl">
+                            <div class="flex items-baseline gap-2">
+                                <span id="price-pro" class="font-display font-black text-3xl sm:text-4xl text-cyber">32 000 ₸</span>
+                                <span class="font-mono text-xs text-zinc-400" data-i18n="per_month">/ мес</span>
+                            </div>
+                            <div id="total-pro" class="font-mono text-xs text-zinc-400 mt-1">Итого за 1 мес: 32 000 ₸</div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-200 mb-6">
+                            <li class="flex items-center gap-2"><span class="text-cyber font-bold">✓</span> <span data-i18n="p3_f1">Всё из тарифа ALL INCLUSIVE 24/7</span></li>
+                            <li class="flex items-center gap-2"><span class="text-cyber font-bold">✓</span> <span data-i18n="p3_f2">10 персональных тренировок с наставником</span></li>
+                            <li class="flex items-center gap-2"><span class="text-cyber font-bold">✓</span> <span data-i18n="p3_f3">Индивидуальный план питания и замеры</span></li>
+                            <li class="flex items-center gap-2"><span class="text-cyber font-bold">✓</span> <span data-i18n="p3_f4">Заморозка абонемента до 21 дня</span></li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="openBookingModal({ planName: 'PRO + COACH' })" class="btn-brutal w-full bg-cyber hover:bg-lime text-void font-display font-black text-sm uppercase py-3.5 rounded-2xl border-2 border-white" data-i18n="select_plan">
+                        Выбрать тариф
+                    </button>
+                </div>
+            </div>
+
+            <!-- Drop-in Pass (1 800 KZT) & 8-Session Pack (11 500 KZT) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-surface border-2 border-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="font-mono text-xs font-extrabold uppercase text-solar" data-i18n="drop_kicker">РАЗОВЫЙ ВИЗИТ</div>
+                        <div class="font-display font-black text-2xl text-white mt-0.5">1 800 ₸ <span class="font-mono text-xs text-zinc-400 font-normal" data-i18n="drop_sub">/ 1 тренировка + раздевалка</span></div>
+                        <p class="text-xs text-zinc-400 mt-1" data-i18n="drop_desc">Идеально для знакомства с клубом или гостевого визита в Актау.</p>
+                    </div>
+                    <button type="button" onclick="openBookingModal({ planName: 'DROP-IN (1 800 ₸)' })" class="btn-brutal bg-solar text-void font-display font-black text-xs uppercase px-5 py-3 rounded-xl border-2 border-white shrink-0" data-i18n="book_drop">
+                        Купить визит
+                    </button>
+                </div>
+
+                <div class="bg-surface border-2 border-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="font-mono text-xs font-extrabold uppercase text-violetPulse" data-i18n="pack_kicker">ПАКЕТ НА 8 ЗАНЯТИЙ</div>
+                        <div class="font-display font-black text-2xl text-white mt-0.5">11 500 ₸ <span class="font-mono text-xs text-zinc-400 font-normal" data-i18n="pack_sub">/ 1 437 ₸ за занятие</span></div>
+                        <p class="text-xs text-zinc-400 mt-1" data-i18n="pack_desc">Гибкий пакет на групповые, водные или студийные занятия в течение 60 дней.</p>
+                    </div>
+                    <button type="button" onclick="openBookingModal({ planName: 'PACK 8 (11 500 ₸)' })" class="btn-brutal bg-violetPulse text-white font-display font-black text-xs uppercase px-5 py-3 rounded-xl border-2 border-white shrink-0" data-i18n="book_pack">
+                        Оформить пакет
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. FOOTER WITH AKTAU ADDRESS & CONTACTS                               -->
+    <!-- ===================================================================== -->
+    <footer class="bg-void py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+                <div class="font-display font-black text-xl text-white">
+                    APEX PULSE <span class="text-lime">// AKTAU</span>
+                </div>
+                <p class="font-mono text-xs text-zinc-400 mt-1" data-i18n="footer_addr">
+                    г. Актау, 17-й микрорайон, здание 48, APEX TOWER • Ежедневно 24/7 • +7 (7292) 55-08-19
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+                <button type="button" onclick="openBookingModal()" class="btn-brutal bg-lime text-void font-display font-black text-xs uppercase px-4 py-2.5 rounded-xl border-2 border-white" data-i18n="nav_book">
+                    Записаться
+                </button>
+                <button type="button" onclick="toggleBookingsDrawer(true)" class="btn-brutal bg-surface text-white font-mono text-xs font-bold px-4 py-2.5 rounded-xl border-2 border-white" data-i18n="nav_bookings">
+                    Мои записи (QR)
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- 9. BOOKING MODAL WITH INSTANT QR PASS                                 -->
+    <!-- ===================================================================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-surface border-2 border-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-brutal max-h-[92vh] overflow-y-auto custom-scroll relative">
+            <button type="button" onclick="closeBookingModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-void hover:bg-crimson text-white font-mono font-bold border border-zinc-700 flex items-center justify-center" aria-label="Close">
+                ✕
+            </button>
+
+            <div class="font-mono text-xs font-extrabold uppercase text-lime" data-i18n="modal_kicker">МГНОВЕННОЕ ОФОРМЛЕНИЕ</div>
+            <h3 class="font-display font-black text-2xl uppercase text-white mt-0.5" data-i18n="modal_title">
+                ЗАПИСЬ В APEX PULSE
+            </h3>
+
+            <!-- Booking Form -->
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4 mt-4">
+                <div>
+                    <label class="block font-mono text-xs text-zinc-400 uppercase mb-1" data-i18n="lbl_name">Ваше имя</label>
+                    <input type="text" id="book-name" required placeholder="Алихан / Alikhan" class="w-full bg-void text-white font-sans text-sm px-3.5 py-2.5 rounded-xl border-2 border-zinc-700 focus:border-lime focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-mono text-xs text-zinc-400 uppercase mb-1" data-i18n="lbl_phone">Телефон (Актау / KZ)</label>
+                    <input type="tel" id="book-phone" required placeholder="+7 (701) 555-01-24" class="w-full bg-void text-white font-mono text-sm px-3.5 py-2.5 rounded-xl border-2 border-zinc-700 focus:border-lime focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-mono text-xs text-zinc-400 uppercase mb-1" data-i18n="lbl_workout">Занятие / Направление</label>
+                        <select id="book-workout" class="w-full bg-void text-white font-mono text-xs px-3 py-2.5 rounded-xl border-2 border-zinc-700 focus:border-lime focus:outline-none">
+                            <!-- Populated dynamically from 54 workouts -->
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block font-mono text-xs text-zinc-400 uppercase mb-1" data-i18n="lbl_plan">Тариф / Визит</label>
+                        <select id="book-plan" class="w-full bg-void text-white font-mono text-xs px-3 py-2.5 rounded-xl border-2 border-zinc-700 focus:border-lime focus:outline-none">
+                            <option value="ALL INCLUSIVE">ALL INCLUSIVE</option>
+                            <option value="START">START</option>
+                            <option value="PRO + COACH">PRO + COACH</option>
+                            <option value="DROP-IN (1 800 ₸)">DROP-IN (1 800 ₸)</option>
+                            <option value="PACK 8 (11 500 ₸)">PACK 8 (11 500 ₸)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-mono text-xs text-zinc-400 uppercase mb-1" data-i18n="lbl_day">День</label>
+                        <select id="book-day" class="w-full bg-void text-white font-mono text-xs px-3 py-2.5 rounded-xl border-2 border-zinc-700 focus:border-lime focus:outline-none">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-mono text-xs text-zinc-400 uppercase mb-1" data-i18n="lbl_time">Время</label>
+                        <select id="book-time" class="w-full bg-void text-white font-mono text-xs px-3 py-2.5 rounded-xl border-2 border-zinc-700 focus:border-lime focus:outline-none">
+                            <option value="07:30">07:30</option>
+                            <option value="09:00">09:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="13:00">13:00</option>
+                            <option value="16:30">16:30</option>
+                            <option value="18:30" selected>18:30</option>
+                            <option value="20:00">20:00</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-brutal w-full bg-lime hover:bg-cyber text-void font-display font-black text-sm uppercase py-3.5 rounded-2xl border-2 border-white" data-i18n="btn_create_qr">
+                    Создать запись и QR-пропуск
+                </button>
+            </form>
+
+            <!-- Instant QR Pass Confirmation View -->
+            <div id="booking-qr-result" class="hidden mt-4 bg-void border-2 border-lime rounded-2xl p-4 text-center space-y-3">
+                <div class="font-mono text-xs font-extrabold uppercase text-lime" data-i18n="qr_ready">QR-ПРОПУСК АКТИВИРОВАН</div>
+                <div id="qr-pass-code" class="font-mono text-sm font-black text-white">#APX-0000</div>
+                <div id="qr-pass-details" class="text-xs text-zinc-300"></div>
+                <canvas id="modal-qr-canvas" class="mx-auto bg-white p-2.5 rounded-xl border-2 border-white"></canvas>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="resetBookingModalForm()" class="flex-1 bg-surfaceLight hover:bg-zinc-700 text-white font-mono text-xs font-bold py-2.5 rounded-xl border border-zinc-600" data-i18n="qr_new">
+                        Новая запись
+                    </button>
+                    <button type="button" onclick="closeBookingModal(); toggleBookingsDrawer(true);" class="flex-1 bg-cyber text-void font-mono text-xs font-black py-2.5 rounded-xl" data-i18n="qr_open_list">
+                        Все записи
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 10. MY BOOKINGS DRAWER                                                -->
+    <!-- ===================================================================== -->
+    <div id="bookings-drawer" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm justify-end">
+        <div class="bg-surface border-l-2 border-white w-full max-w-md h-full p-5 sm:p-6 flex flex-col justify-between overflow-y-auto custom-scroll">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
+                    <div>
+                        <div class="font-mono text-xs font-extrabold uppercase text-cyber">APEX PASS WALLET</div>
+                        <h3 class="font-display font-black text-2xl uppercase text-white" data-i18n="drawer_title">МОИ ЗАПИСИ (QR)</h3>
+                    </div>
+                    <button type="button" onclick="toggleBookingsDrawer(false)" class="w-9 h-9 rounded-xl bg-void hover:bg-crimson text-white font-mono font-bold border border-zinc-700">
+                        ✕
+                    </button>
+                </div>
+
+                <div id="bookings-list-container" class="mt-4 space-y-3">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <button type="button" onclick="toggleBookingsDrawer(false); openBookingModal();" class="btn-brutal mt-6 w-full bg-lime text-void font-display font-black text-sm uppercase py-3 rounded-2xl border-2 border-white" data-i18n="nav_book">
+                Записаться
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 11. BOTTOM-RIGHT FLOATING 'APEX AI' SPORTS ASSISTANT (NO GEMINI BADGE) -->
+    <!-- ===================================================================== -->
+    <div id="apex-ai-widget" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
+        <!-- Chat Window -->
+        <div id="apex-ai-window" class="hidden mb-3 w-[calc(100vw-2rem)] sm:w-[420px] h-[540px] max-h-[78vh] bg-surface border-2 border-white rounded-3xl shadow-brutal flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div class="bg-void px-4 py-3 border-b-2 border-white flex items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-lime text-void border border-white flex items-center justify-center font-mono font-black text-xs shrink-0">
+                        AI
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-black text-sm text-white truncate">APEX AI</span>
+                            <span class="bg-cyber/20 text-cyber border border-cyber/50 font-mono text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase">COACH</span>
+                        </div>
+                        <div id="apex-ai-engine-status" class="font-mono text-[10px] text-lime truncate">ЛОКАЛЬНЫЙ ДВИЖОК АКТИВЕН</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="toggleApexAiSettings()" title="API Settings" class="w-8 h-8 rounded-lg bg-surface hover:bg-surfaceLight text-zinc-200 font-mono text-xs font-bold border border-zinc-700 flex items-center justify-center">
+                        ⚙
+                    </button>
+                    <button type="button" onclick="clearApexAiChat()" title="Clear Chat" class="w-8 h-8 rounded-lg bg-surface hover:bg-crimson text-zinc-200 hover:text-white font-mono text-xs font-bold border border-zinc-700 flex items-center justify-center">
+                        🗑
+                    </button>
+                    <button type="button" onclick="toggleApexAiChat(false)" title="Minimize" class="w-8 h-8 rounded-lg bg-surface hover:bg-solar text-zinc-200 hover:text-void font-mono text-xs font-black border border-zinc-700 flex items-center justify-center">
+                        —
+                    </button>
+                </div>
+            </div>
+
+            <!-- Optional API Key Settings Drawer -->
+            <div id="apex-ai-settings" class="hidden bg-surfaceLight px-4 py-3 border-b border-zinc-700 space-y-2 shrink-0">
+                <div class="font-mono text-[11px] text-zinc-300" data-i18n="ai_key_label">Опциональный API-ключ (хранится только в localStorage):</div>
+                <div class="flex gap-2">
+                    <input type="password" id="apex-ai-key-input" placeholder="AIza..." class="flex-1 bg-void text-white font-mono text-xs px-3 py-2 rounded-xl border border-zinc-600 focus:border-cyber focus:outline-none">
+                    <button type="button" onclick="saveApexAiKey()" class="bg-lime text-void font-mono text-xs font-black px-3 py-2 rounded-xl" data-i18n="ai_key_save">
+                        Сохранить
+                    </button>
+                    <button type="button" onclick="clearApexAiKey()" class="bg-void hover:bg-crimson text-zinc-300 hover:text-white font-mono text-xs font-bold px-2.5 py-2 rounded-xl border border-zinc-600">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Prompts Bar -->
+            <div id="apex-ai-quick-prompts" class="px-3 py-2 bg-surfaceLight/60 border-b border-zinc-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+                <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Messages List -->
+            <div id="apex-ai-messages" class="flex-1 p-3.5 overflow-y-auto custom-scroll space-y-3 bg-surface">
+                <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Input Form -->
+            <form id="apex-ai-form" onsubmit="handleApexAiSubmit(event)" class="p-3 bg-void border-t-2 border-white flex items-center gap-2 shrink-0">
+                <button
+                    type="button"
+                    id="apex-ai-mic-btn"
+                    onclick="toggleVoiceInput()"
+                    data-i18n-title="ai_mic_title"
+                    title="Голосовой ввод"
+                    class="w-10 h-10 rounded-xl bg-surface hover:bg-solar text-white hover:text-void border-2 border-zinc-700 hover:border-white font-mono text-sm font-black flex items-center justify-center transition-colors shrink-0"
+                    aria-label="Voice input"
+                >
+                    🎤
+                </button>
+                <input
+                    type="text"
+                    id="apex-ai-input"
+                    data-i18n-placeholder="ai_input_ph"
+                    placeholder="Рост 175 вес 84 похудеть, сплит, разминка..."
+                    class="flex-1 bg-surface text-white font-mono text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border-2 border-zinc-700 focus:border-cyber focus:outline-none"
+                >
+                <button type="submit" id="apex-ai-send-btn" class="btn-brutal bg-cyber hover:bg-lime text-void font-display font-black text-xs px-4 py-2.5 rounded-xl border-2 border-white shrink-0">
+                    ➤
+                </button>
+            </form>
+        </div>
+
+        <!-- Floating Trigger Button (Geometric APEX PULSE Icon + 54+ Badge, No Gemini Badge) -->
+        <button
+            type="button"
+            onclick="toggleApexAiChat()"
+            aria-label="Open APEX AI Assistant"
+            class="btn-brutal w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-lime hover:bg-cyber text-void border-2 border-white shadow-brutalLime flex items-center justify-center relative"
+        >
+            <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <polygon points="16,3 29,26 3,26" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+                <polyline points="7,18 12,18 15,12 18,22 21,16 25,16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="absolute -top-2 -right-2 bg-void text-lime border border-white font-mono text-[10px] font-black px-1.5 py-0.5 rounded-lg">
+                54+
+            </span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 12. TOAST NOTIFICATION BANNER                                         -->
+    <!-- ===================================================================== -->
+    <div id="toast-banner" class="fixed top-20 right-4 z-50 hidden bg-lime text-void font-mono text-xs font-black px-4 py-3 rounded-2xl border-2 border-white shadow-brutalSm max-w-xs">
+        <!-- Toast text -->
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 13. APPLICATION DATA & LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // A. TRILINGUAL DICTIONARY (RU / KZ / EN)
+        // ---------------------------------------------------------------------
+        const I18N = {
+            ru: {
+                brand_sub: "24/7 • 54 ЗАНЯТИЯ • БАССЕЙН 25М • СПА",
+                nav_bookings: "Мои записи (QR)",
+                nav_book: "Записаться",
+                hero_badge: "АКТАУ • 17 МКР, ЗД. 48 • РАБОТАЕМ 24/7",
+                hero_headline: "ТВОЙ РИТМ. ТВОЯ СИЛА. БЕЗ ГРАНИЦ.",
+                hero_sub: "Мощный спортивный хаб в Актау: 54 направления в 6 категориях, олимпийский бассейн 25 метров, пилатес на реформерах, восточные единоборства, турецкий хаммам и умный подбор целей по вашим параметрам.",
+                hero_cta_primary: "Записаться + QR-пропуск",
+                hero_cta_ai: "AI-подбор по росту и весу",
+                hero_cta_schedule: "Расписание (378 слотов/нед)",
+                kpi_classes: "Дисциплины",
+                kpi_zones: "Тематических зон",
+                kpi_dropin: "Разовый вход",
+                kpi_hours: "Доступ в клуб",
+                spot_tag: "LIVE CLUB SNAPSHOT // AKTAU",
+                spot_pool_lbl: "Бассейн 25м (6 дорожек)",
+                spot_pool_sub: "Озон + UV очистка",
+                spot_spa_lbl: "Хаммам и Сауна",
+                spot_spa_sub: "Восстановление и СПА",
+                spot_combat_lbl: "Бойцовский зал и Татами",
+                spot_combat_sub: "Бокс, ММА, Каратэ, Дзюдо",
+                spot_pilates_lbl: "Пилатес и Реформер",
+                spot_pilates_sub: "Осанка, кор, гибкость",
+                jump_catalog: "54 Занятия",
+                jump_schedule: "Расписание",
+                jump_pricing: "Цены от 6 900 ₸",
+                cat_kicker: "01 // ПОЛНЫЙ КАТАЛОГ ДИСЦИПЛИН",
+                cat_title: "54 ЗАНЯТИЯ В 6 КАТЕГОРИЯХ",
+                cat_shown: "Показано занятий:",
+                cat_search_ph: "Поиск по 54 занятиям: бокс, реформер, кроль, хаммам, йога, табата...",
+                reset_filters: "Сбросить фильтр",
+                filter_all_cats: "Все 6 категорий",
+                cat_strength: "Железо и Сила",
+                cat_combat: "Единоборства и Бой",
+                cat_aquatics: "Бассейн 25м и Вода",
+                cat_mindbody: "Пилатес, Йога и Растяжка",
+                cat_cardio: "Кардио, Танцы и Функционал",
+                cat_recovery: "Восстановление и СПА",
+                btn_book_class: "Записаться",
+                ai_kicker: "02 // УМНЫЙ КОНСТРУКТОР ЦЕЛИ",
+                ai_title: "ПОДБОР ПРОГРАММЫ ПО РОСТУ, ВЕСУ И ЗАДАЧЕ",
+                ai_desc: "Укажите рост, текущий и желаемый вес, возраст, уровень подготовки и цель — калькулятор мгновенно рассчитает ИМТ, калорийность, ориентировочный срок и подберет подходящие тренировки клуба.",
+                ai_gender_lbl: "Пол",
+                ai_male: "Мужчина",
+                ai_female: "Женщина",
+                ai_level_lbl: "Уровень подготовки",
+                ai_lvl_beg: "Новичок (0–6 мес)",
+                ai_lvl_int: "Средний (6–24 мес)",
+                ai_lvl_adv: "Продвинутый (2+ лет)",
+                ai_height_lbl: "Рост",
+                ai_weight_lbl: "Текущий вес",
+                ai_target_lbl: "Желаемый вес",
+                ai_age_lbl: "Возраст",
+                ai_goal_lbl: "Главная цель тренировки",
+                ai_res_header: "ПЕРСОНАЛЬНЫЙ РАСЧЕТ",
+                ai_m_kcal: "Ккал / день",
+                ai_m_weeks: "Срок цели",
+                ai_m_freq: "В неделю",
+                ai_rec_title: "Рекомендуемые занятия в APEX PULSE:",
+                sch_kicker: "03 // ЖИВОЕ РАСПИСАНИЕ",
+                sch_title: "54 СЛОТА В ДЕНЬ (378 В НЕДЕЛЮ)",
+                sch_found: "Найдено слотов:",
+                time_all: "Всё время",
+                time_morning: "Утро (06–12)",
+                time_day: "День (12–17)",
+                time_evening: "Вечер (17–23)",
+                spots_left: "мест свободно",
+                prc_kicker: "04 // ЧЕСТНЫЕ ЦЕНЫ В АКТАУ",
+                prc_title: "АБОНЕМЕНТЫ И РАЗОВЫЕ ВИЗИТЫ",
+                period_1: "1 месяц",
+                period_3: "3 месяца (-15%)",
+                period_12: "12 месяцев (-30%)",
+                per_month: "/ мес",
+                select_plan: "Выбрать тариф",
+                p1_badge: "БАЗОВЫЙ СТАРТ",
+                p1_desc: "Тренажерный зал со свободными весами и кардиозоной в дневное и утреннее время.",
+                p1_f1: "Тренажерный зал + кардиозона",
+                p1_f2: "Вводный инструктаж с тренером",
+                p1_f3: "Электронный QR-пропуск в приложении",
+                p1_f4: "Доступ с 06:00 до 17:00 ежедневно",
+                p2_badge: "МАКСИМУМ 24/7",
+                p2_desc: "Все 54 занятия, бассейн 25м, реформер-пилатес, единоборства и хаммам без ограничений 24/7.",
+                p2_f1: "Все 54 направления групповых и зальных тренировок",
+                p2_f2: "Олимпийский бассейн 25м (+28°C) и аквазона",
+                p2_f3: "Пилатес на реформерах, йога и бойцовский зал",
+                p2_f4: "Турецкий хаммам, сауна и доступ 24/7",
+                p3_badge: "С ТРЕНЕРОМ",
+                p3_desc: "Полный доступ 24/7 ко всем зонам клуба плюс 10 персональных тренировок и разбор питания.",
+                p3_f1: "Всё из тарифа ALL INCLUSIVE 24/7",
+                p3_f2: "10 персональных тренировок с наставником",
+                p3_f3: "Индивидуальный план питания и замеры",
+                p3_f4: "Заморозка абонемента до 21 дня",
+                drop_kicker: "РАЗОВЫЙ ВИЗИТ",
+                drop_sub: "/ 1 тренировка + раздевалка",
+                drop_desc: "Идеально для знакомства с клубом или гостевого визита в Актау.",
+                book_drop: "Купить визит",
+                pack_kicker: "ПАКЕТ НА 8 ЗАНЯТИЙ",
+                pack_sub: "/ 1 437 ₸ за занятие",
+                pack_desc: "Гибкий пакет на групповые, водные или студийные занятия в течение 60 дней.",
+                book_pack: "Оформить пакет",
+                footer_addr: "г. Актау, 17-й микрорайон, здание 48, APEX TOWER • Ежедневно 24/7 • +7 (7292) 55-08-19",
+                modal_kicker: "МГНОВЕННОЕ ОФОРМЛЕНИЕ",
+                modal_title: "ЗАПИСЬ В APEX PULSE",
+                lbl_name: "Ваше имя",
+                lbl_phone: "Телефон (Актау / KZ)",
+                lbl_workout: "Занятие / Направление",
+                lbl_plan: "Тариф / Визит",
+                lbl_day: "День",
+                lbl_time: "Время",
+                btn_create_qr: "Создать запись и QR-пропуск",
+                qr_ready: "QR-ПРОПУСК АКТИВИРОВАН",
+                qr_new: "Новая запись",
+                qr_open_list: "Все записи",
+                drawer_title: "МОИ ЗАПИСИ (QR)",
+                drawer_empty: "У вас пока нет активных записей. Оформите визит, чтобы получить QR-пропуск.",
+                delete_booking: "Удалить",
+                ai_engine_local: "ЛОКАЛЬНЫЙ ДВИЖОК АКТИВЕН",
+                ai_engine_cloud: "ОНЛАЙН-РЕЖИМ АКТИВЕН",
+                ai_key_label: "Опциональный API-ключ (хранится только в localStorage):",
+                ai_key_save: "Сохранить",
+                ai_key_saved: "API-ключ сохранен в браузере!",
+                ai_key_cleared: "Ключ очищен — активен локальный движок.",
+                ai_chat_cleared: "История чата и контекст диалога очищены.",
+                ai_mic_title: "Голосовой ввод",
+                ai_mic_listening: "Слушаю...",
+                ai_mic_unsupported: "Голосовой ввод не поддерживается в этом браузере.",
+                ai_input_ph: "Рост 175 вес 84 похудеть, сплит, разминка...",
+                ai_thinking: "APEX AI анализирует запрос...",
+                ai_book_cta: "Записаться на занятие",
+                ai_goto_ai: "Открыть конструктор цели",
+                ai_goto_schedule: "Открыть расписание",
+                ai_goto_pricing: "Открыть тарифы",
+                ai_welcome: "Привет! Я <b>APEX AI</b> — спортивный ассистент клуба <b>APEX PULSE // AKTAU</b>.<br>Напиши рост, вес и цель (например: <i>«рост 178 вес 86 похудеть»</i>), спроси про разминку, сплит, восстановление, бассейн, пилатес или единоборства — я запомню контекст и помогу подобрать занятие.",
+                ai_quick: [
+                    "🔥 Рост 175 вес 84 — похудеть",
+                    "⚖️ Кардио или силовые для жиросжигания?",
+                    "🧘 Разминка и восстановление",
+                    "🏊 Техника плавания и пилатес"
+                ]
+            },
+            kz: {
+                brand_sub: "24/7 • 54 САБАҚ • 25М БАССЕЙН • СПА",
+                nav_bookings: "Менің жазбаларым (QR)",
+                nav_book: "Жазылу",
+                hero_badge: "АҚТАУ • 17 ШАҒЫНАУДАН, 48 ҮЙ • 24/7 ЖҰМЫС",
+                hero_headline: "СЕНІҢ ЫРҒАҒЫҢ. СЕНІҢ КҮШІҢ. ШЕКСІЗ.",
+                hero_sub: "Ақтаудағы заманауи спорт хабы: 6 бағытта 54 сабақ, 25 метрлік бассейн, реформер пилатес, шығыс жекпе-жектері, түрік хаммамы және параметрлеріңізге сай мақсат құрастырушы.",
+                hero_cta_primary: "Жазылу + QR-рұқсатнама",
+                hero_cta_ai: "Бой мен салмақ бойынша AI",
+                hero_cta_schedule: "Кесте (аптасына 378 слот)",
+                kpi_classes: "Бағыттар",
+                kpi_zones: "Аймақтар",
+                kpi_dropin: "Бір реттік кіру",
+                kpi_hours: "Клубқа кіру",
+                spot_tag: "LIVE CLUB SNAPSHOT // AKTAU",
+                spot_pool_lbl: "25м бассейн (6 жолақ)",
+                spot_pool_sub: "Озон + UV тазарту",
+                spot_spa_lbl: "Хаммам және Сауна",
+                spot_spa_sub: "Қалпына келу және СПА",
+                spot_combat_lbl: "Жекпе-жек залы және Татами",
+                spot_combat_sub: "Бокс, ММА, Каратэ, Дзюдо",
+                spot_pilates_lbl: "Пилатес және Реформер",
+                spot_pilates_sub: "Қалып, кор, икемділік",
+                jump_catalog: "54 Сабақ",
+                jump_schedule: "Кесте",
+                jump_pricing: "Бағасы 6 900 ₸ бастап",
+                cat_kicker: "01 // ТОЛЫҚ САБАҚТАР КАТАЛОГЫ",
+                cat_title: "6 САНАТТА 54 САБАҚ",
+                cat_shown: "Көрсетілген сабақтар:",
+                cat_search_ph: "54 сабақтан іздеу: бокс, реформер, кроль, хаммам, йога, табата...",
+                reset_filters: "Сүзгіні тазалау",
+                filter_all_cats: "Барлық 6 санат",
+                cat_strength: "Темір және Күш",
+                cat_combat: "Жекпе-жек өнері",
+                cat_aquatics: "25м Бассейн және Су",
+                cat_mindbody: "Пилатес, Йога және Созылу",
+                cat_cardio: "Кардио, Би және Функционал",
+                cat_recovery: "Қалпына келу және СПА",
+                btn_book_class: "Жазылу",
+                ai_kicker: "02 // АҚЫЛДЫ МАҚСАТ ҚҰРАСТЫРУШЫ",
+                ai_title: "БОЙ, САЛМАҚ ЖӘНЕ МАҚСАТ БОЙЫНША ТАҢДАУ",
+                ai_desc: "Бойыңызды, қазіргі және қалаған салмақты, жасыңызды, деңгейіңізді және мақсатыңызды көрсетіңіз — жүйе ДСИ, калорияны, мерзімді және лайықты сабақтарды есептейді.",
+                ai_gender_lbl: "Жынысы",
+                ai_male: "Ер",
+                ai_female: "Әйел",
+                ai_level_lbl: "Дайындық деңгейі",
+                ai_lvl_beg: "Бастауыш (0–6 ай)",
+                ai_lvl_int: "Орташа (6–24 ай)",
+                ai_lvl_adv: "Жоғары (2+ жыл)",
+                ai_height_lbl: "Бой",
+                ai_weight_lbl: "Қазіргі салмақ",
+                ai_target_lbl: "Қалаған салмақ",
+                ai_age_lbl: "Жас",
+                ai_goal_lbl: "Негізгі мақсат",
+                ai_res_header: "ЖЕКЕ ЕСЕПТЕУ",
+                ai_m_kcal: "Ккал / күн",
+                ai_m_weeks: "Мерзім",
+                ai_m_freq: "Аптасына",
+                ai_rec_title: "APEX PULSE ұсынатын сабақтар:",
+                sch_kicker: "03 // ЖАНДЫ КЕСТЕ",
+                sch_title: "КҮНІНЕ 54 СЛОТ (АПТАСЫНА 378)",
+                sch_found: "Табылған слоттар:",
+                time_all: "Барлық уақыт",
+                time_morning: "Таң (06–12)",
+                time_day: "Күндіз (12–17)",
+                time_evening: "Кеш (17–23)",
+                spots_left: "бос орын",
+                prc_kicker: "04 // АҚТАУДАҒЫ ҚОЛЖЕТІМДІ БАҒАЛАР",
+                prc_title: "АБОНЕМЕНТТЕР ЖӘНЕ БІР РЕТТІК КІРУ",
+                period_1: "1 ай",
+                period_3: "3 ай (-15%)",
+                period_12: "12 ай (-30%)",
+                per_month: "/ ай",
+                select_plan: "Тарифті таңдау",
+                p1_badge: "БАЗАЛЫҚ БАСТАУ",
+                p1_desc: "Еркін салмақтар мен кардиоаймағы бар жаттығу залы таңғы және күндізгі уақытта.",
+                p1_f1: "Жаттығу залы + кардиоаймақ",
+                p1_f2: "Бапкермен алғашқы нұсқаулық",
+                p1_f3: "Қосымшадағы QR-рұқсатнама",
+                p1_f4: "Күн сайын 06:00–17:00 аралығында кіру",
+                p2_badge: "МАКСИМУМ 24/7",
+                p2_desc: "Барлық 54 сабақ, 25м бассейн, реформер пилатес, жекпе-жек және хаммам 24/7 шектеусіз.",
+                p2_f1: "Топтық және залдық 54 сабақтың бәрі",
+                p2_f2: "25м бассейн (+28°C) және аквааймақ",
+                p2_f3: "Реформер пилатес, йога және жекпе-жек залы",
+                p2_f4: "Түрік хаммамы, сауна және 24/7 қолжетімділік",
+                p3_badge: "БАПКЕРМЕН",
+                p3_desc: "Клубтың барлық аймағына 24/7 кіру + бапкермен 10 жеке жаттығу және тамақтану талдауы.",
+                p3_f1: "ALL INCLUSIVE 24/7 тарифінің барлығы",
+                p3_f2: "Тәлімгермен 10 жеке жаттығу",
+                p3_f3: "Жеке тамақтану жоспары және өлшемдер",
+                p3_f4: "Абонементті 21 күнге дейін тоқтату",
+                drop_kicker: "БІР РЕТТІК КІРУ",
+                drop_sub: "/ 1 жаттығу + киім ауыстыру бөлмесі",
+                drop_desc: "Клубпен танысу немесе Ақтаудағы қонақ сапары үшін ыңғайлы.",
+                book_drop: "Сапарды алу",
+                pack_kicker: "8 САБАҚ ПАКЕТІ",
+                pack_sub: "/ 1 сабақ 1 437 ₸",
+                pack_desc: "60 күн ішінде топтық, су немесе студиялық сабақтарға арналған икемді пакет.",
+                book_pack: "Пакетті рәсімдеу",
+                footer_addr: "Ақтау қ., 17-шағынаудан, 48-ғимарат, APEX TOWER • Күн сайын 24/7 • +7 (7292) 55-08-19",
+                modal_kicker: "ЛЕЗДЕ РӘСІМДЕУ",
+                modal_title: "APEX PULSE-КЕ ЖАЗЫЛУ",
+                lbl_name: "Атыңыз",
+                lbl_phone: "Телефон (Ақтау / KZ)",
+                lbl_workout: "Сабақ / Бағыт",
+                lbl_plan: "Тариф / Кіру",
+                lbl_day: "Күн",
+                lbl_time: "Уақыт",
+                btn_create_qr: "Жазба мен QR-рұқсатнама ашу",
+                qr_ready: "QR-РҰҚСАТНАМА БЕЛСЕНДІ",
+                qr_new: "Жаңа жазба",
+                qr_open_list: "Барлық жазбалар",
+                drawer_title: "МЕНІҢ ЖАЗБАЛАРЫМ (QR)",
+                drawer_empty: "Әзірге белсенді жазбалар жоқ. QR-рұқсатнама алу үшін жазылыңыз.",
+                delete_booking: "Өшіру",
+                ai_engine_local: "ЛОКАЛЬДЫ ҚОЗҒАЛТҚЫШ ҚОСУЛЫ",
+                ai_engine_cloud: "ОНЛАЙН РЕЖИМ ҚОСУЛЫ",
+                ai_key_label: "Қосымша API кілті (тек localStorage-та сақталады):",
+                ai_key_save: "Сақтау",
+                ai_key_saved: "API кілті браузерде сақталды!",
+                ai_key_cleared: "Кілт өшірілді — локальды қозғалтқыш қосулы.",
+                ai_chat_cleared: "Чат тарихы мен контекст тазартылды.",
+                ai_mic_title: "Дауыспен енгізу",
+                ai_mic_listening: "Тыңдап тұрмын...",
+                ai_mic_unsupported: "Бұл браузерде дауыспен енгізу қолдау таппаған.",
+                ai_input_ph: "Бой 175 салмақ 84 арықтау, сплит, разминка...",
+                ai_thinking: "APEX AI сараптап жатыр...",
+                ai_book_cta: "Сабаққа жазылу",
+                ai_goto_ai: "Мақсат құрастырушыны ашу",
+                ai_goto_schedule: "Кестені ашу",
+                ai_goto_pricing: "Тарифтерді ашу",
+                ai_welcome: "Сәлем! Мен <b>APEX AI</b> — <b>APEX PULSE // AKTAU</b> клубының спорт көмекшісімін.<br>Бойыңызды, салмағыңызды және мақсатыңызды жазыңыз (мысалы: <i>«бой 175 салмақ 84 арықтау»</i>), разминка, сплит, қалпына келу, бассейн, пилатес немесе жекпе-жек туралы сұраңыз.",
+                ai_quick: [
+                    "🔥 Бой 175 салмақ 84 — арықтау",
+                    "⚖️ Кардио әлде күш жаттығулары?",
+                    "🧘 Жылыну және қалпына келу",
+                    "🏊 Жүзу техникасы және пилатес"
+                ]
+            },
+            en: {
+                brand_sub: "24/7 • 54 CLASSES • 25M POOL • SPA",
+                nav_bookings: "My Bookings (QR)",
+                nav_book: "Book Now",
+                hero_badge: "AKTAU • 17TH MCR, BLDG 48 • OPEN 24/7",
+                hero_headline: "YOUR PULSE. YOUR POWER. NO LIMITS.",
+                hero_sub: "High-energy sports club in Aktau: 54 disciplines across 6 categories, 25m pool, Reformer Pilates, martial arts, Turkish hammam, and smart goal planning tailored to your body metrics.",
+                hero_cta_primary: "Book Now + QR Pass",
+                hero_cta_ai: "AI Goal & Body Builder",
+                hero_cta_schedule: "Schedule (378 slots/wk)",
+                kpi_classes: "Disciplines",
+                kpi_zones: "Training Zones",
+                kpi_dropin: "Single Drop-In",
+                kpi_hours: "Club Access",
+                spot_tag: "LIVE CLUB SNAPSHOT // AKTAU",
+                spot_pool_lbl: "25m Pool (6 Lanes)",
+                spot_pool_sub: "Ozone + UV Purification",
+                spot_spa_lbl: "Hammam & Sauna",
+                spot_spa_sub: "Recovery & SPA",
+                spot_combat_lbl: "Combat Hall & Tatami",
+                spot_combat_sub: "Boxing, MMA, Karate, Judo",
+                spot_pilates_lbl: "Pilates & Reformer",
+                spot_pilates_sub: "Posture, Core, Mobility",
+                jump_catalog: "54 Classes",
+                jump_schedule: "Schedule",
+                jump_pricing: "From 6,900 ₸",
+                cat_kicker: "01 // COMPLETE DISCIPLINE CATALOG",
+                cat_title: "54 CLASSES IN 6 CATEGORIES",
+                cat_shown: "Showing classes:",
+                cat_search_ph: "Search 54 classes: boxing, reformer, freestyle, hammam, yoga, tabata...",
+                reset_filters: "Reset Filter",
+                filter_all_cats: "All 6 Categories",
+                cat_strength: "Strength & Iron",
+                cat_combat: "Martial Arts & Combat",
+                cat_aquatics: "Pool & Aquatics 25m",
+                cat_mindbody: "Pilates, Yoga & Mobility",
+                cat_cardio: "Cardio, Dance & Functional",
+                cat_recovery: "Recovery & Spa/Hammam",
+                btn_book_class: "Book Class",
+                ai_kicker: "02 // SMART GOAL BUILDER",
+                ai_title: "PROGRAM MATCH BY HEIGHT, WEIGHT & GOAL",
+                ai_desc: "Set your height, current and target weight, age, experience level, and goal — get instant BMI, daily calories, timeline, and recommended club classes.",
+                ai_gender_lbl: "Gender",
+                ai_male: "Male",
+                ai_female: "Female",
+                ai_level_lbl: "Fitness Level",
+                ai_lvl_beg: "Beginner (0–6 mo)",
+                ai_lvl_int: "Intermediate (6–24 mo)",
+                ai_lvl_adv: "Advanced (2+ yrs)",
+                ai_height_lbl: "Height",
+                ai_weight_lbl: "Current Weight",
+                ai_target_lbl: "Target Weight",
+                ai_age_lbl: "Age",
+                ai_goal_lbl: "Primary Training Goal",
+                ai_res_header: "PERSONALIZED PLAN",
+                ai_m_kcal: "Kcal / day",
+                ai_m_weeks: "Est. Timeline",
+                ai_m_freq: "Per Week",
+                ai_rec_title: "Recommended classes at APEX PULSE:",
+                sch_kicker: "03 // LIVE SCHEDULE",
+                sch_title: "54 SLOTS PER DAY (378 WEEKLY)",
+                sch_found: "Slots found:",
+                time_all: "All Times",
+                time_morning: "Morning (06–12)",
+                time_day: "Day (12–17)",
+                time_evening: "Evening (17–23)",
+                spots_left: "spots left",
+                prc_kicker: "04 // TRANSPARENT AKTAU PRICING",
+                prc_title: "MEMBERSHIPS & SINGLE PASSES",
+                period_1: "1 Month",
+                period_3: "3 Months (-15%)",
+                period_12: "12 Months (-30%)",
+                per_month: "/ mo",
+                select_plan: "Select Plan",
+                p1_badge: "ESSENTIAL START",
+                p1_desc: "Free weights, racks, and cardio floor during morning and daytime hours.",
+                p1_f1: "Gym floor + cardio zone",
+                p1_f2: "Onboarding coach session",
+                p1_f3: "Digital QR pass in app",
+                p1_f4: "Access 06:00–17:00 daily",
+                p2_badge: "ALL ACCESS 24/7",
+                p2_desc: "All 54 classes, 25m pool, Reformer Pilates, martial arts, and hammam 24/7.",
+                p2_f1: "All 54 group & studio disciplines",
+                p2_f2: "25m pool (+28°C) & aqua zone",
+                p2_f3: "Reformer Pilates, yoga & combat studio",
+                p2_f4: "Turkish hammam, sauna & 24/7 access",
+                p3_badge: "WITH COACH",
+                p3_desc: "Full 24/7 club access plus 10 personal coaching sessions and nutrition guidance.",
+                p3_f1: "Everything in ALL INCLUSIVE 24/7",
+                p3_f2: "10 personal training sessions",
+                p3_f3: "Custom nutrition plan & check-ins",
+                p3_f4: "Membership freeze up to 21 days",
+                drop_kicker: "SINGLE DROP-IN",
+                drop_sub: "/ 1 session + locker access",
+                drop_desc: "Great for trying the club or a single workout visit in Aktau.",
+                book_drop: "Buy Drop-In",
+                pack_kicker: "8-SESSION PACK",
+                pack_sub: "/ 1,437 ₸ per session",
+                pack_desc: "Flexible pack for group, pool, or studio classes valid for 60 days.",
+                book_pack: "Get 8-Pack",
+                footer_addr: "Aktau, 17th Microdistrict, Bldg 48, APEX TOWER • Open 24/7 • +7 (7292) 55-08-19",
+                modal_kicker: "INSTANT BOOKING",
+                modal_title: "BOOK AT APEX PULSE",
+                lbl_name: "Your Name",
+                lbl_phone: "Phone (Aktau / KZ)",
+                lbl_workout: "Class / Discipline",
+                lbl_plan: "Plan / Pass",
+                lbl_day: "Day",
+                lbl_time: "Time",
+                btn_create_qr: "Create Booking & QR Pass",
+                qr_ready: "QR PASS ACTIVATED",
+                qr_new: "New Booking",
+                qr_open_list: "All Bookings",
+                drawer_title: "MY BOOKINGS (QR)",
+                drawer_empty: "No bookings yet. Reserve a session to generate your QR pass.",
+                delete_booking: "Delete",
+                ai_engine_local: "LOCAL ENGINE ACTIVE",
+                ai_engine_cloud: "ONLINE MODE ACTIVE",
+                ai_key_label: "Optional API key (stored locally in localStorage):",
+                ai_key_save: "Save",
+                ai_key_saved: "API key saved in browser!",
+                ai_key_cleared: "Key cleared — local engine active.",
+                ai_chat_cleared: "Chat history and session context cleared.",
+                ai_mic_title: "Voice input",
+                ai_mic_listening: "Listening...",
+                ai_mic_unsupported: "Voice input is not supported in this browser.",
+                ai_input_ph: "Height 175 weight 84 lose fat, split, warm-up...",
+                ai_thinking: "APEX AI is thinking...",
+                ai_book_cta: "Book this class",
+                ai_goto_ai: "Open Goal Builder",
+                ai_goto_schedule: "Open Schedule",
+                ai_goto_pricing: "Open Pricing",
+                ai_welcome: "Hi! I'm <b>APEX AI</b>, your sports coach for <b>APEX PULSE // AKTAU</b>.<br>Share your height, weight, and goal (e.g., <i>\"height 175 weight 84 lose fat\"</i>), or ask about warm-ups, splits, recovery, swimming, Pilates, or combat sports.",
+                ai_quick: [
+                    "🔥 Height 175 weight 84 — lose fat",
+                    "⚖️ Cardio vs lifting for fat loss?",
+                    "🧘 Warm-up & post-workout recovery",
+                    "🏊 Swimming form & Pilates"
+                ]
+            }
+        };
+
+        // ---------------------------------------------------------------------
+        // B. 54 WORKOUTS ACROSS 6 CATEGORIES (9 DISCIPLINES EACH)
+        // ---------------------------------------------------------------------
+        const CATEGORIES = [
+            { id: 'all', name: { ru: 'Все (54)', kz: 'Барлығы (54)', en: 'All (54)' }, accent: 'lime' },
+            { id: 'strength', name: { ru: 'Железо и Сила (9)', kz: 'Темір және Күш (9)', en: 'Strength & Iron (9)' }, accent: 'lime' },
+            { id: 'combat', name: { ru: 'Единоборства (9)', kz: 'Жекпе-жек (9)', en: 'Martial Arts (9)' }, accent: 'crimson' },
+            { id: 'aquatics', name: { ru: 'Бассейн 25м (9)', kz: 'Бассейн 25м (9)', en: 'Pool & Aquatics (9)' }, accent: 'cyber' },
+            { id: 'mindbody', name: { ru: 'Пилатес и Йога (9)', kz: 'Пилатес, Йога (9)', en: 'Pilates & Yoga (9)' }, accent: 'violetPulse' },
+            { id: 'cardio', name: { ru: 'Кардио и Функц (9)', kz: 'Кардио, Функц (9)', en: 'Cardio & Funct (9)' }, accent: 'solar' },
+            { id: 'recovery', name: { ru: 'СПА и Хаммам (9)', kz: 'СПА және Хаммам (9)', en: 'Recovery & SPA (9)' }, accent: 'cyber' }
+        ];
+
+        const WORKOUTS_54 = [
+            // 1. Strength & Iron (9)
+            { id: 'w1', cat: 'strength', min: 55, kcal: 430, coach: 'Дамир К.', title: { ru: 'Гипертрофия и База', kz: 'Гипертрофия және База', en: 'Hypertrophy & Base' }, desc: { ru: 'Свободные веса, жимы и тяги для набора мышечной массы.', kz: 'Бұлшықет массасын өсіруге арналған базалық күш жаттығулары.', en: 'Compound presses, pulls, and free weights for muscle growth.' } },
+            { id: 'w2', cat: 'strength', min: 60, kcal: 460, coach: 'Азамат Т.', title: { ru: 'Пауэрлифтинг PRO', kz: 'Пауэрлифтинг PRO', en: 'Powerlifting PRO' }, desc: { ru: 'Присед, жим лежа и становая тяга с контролем техники.', kz: 'Отырып-тұру, жатып сығу және тарту техникасы.', en: 'Squat, bench press, and deadlift strength progression.' } },
+            { id: 'w3', cat: 'strength', min: 50, kcal: 410, coach: 'Анель С.', title: { ru: 'Ягодицы и Ноги Sculpt', kz: 'Бөксе және Аяқ Sculpt', en: 'Glutes & Legs Sculpt' }, desc: { ru: 'Акцент на ягодичные мышцы, бицепс бедра и квадрицепс.', kz: 'Бөксе, сан және аяқ бұлшықеттеріне арналған жаттығу.', en: 'Targeted lower-body shaping with barbells and cables.' } },
+            { id: 'w4', cat: 'strength', min: 45, kcal: 360, coach: 'Тимур Б.', title: { ru: 'Плечи и Спина V-Tap', kz: 'Иық және Арқа V-Tap', en: 'Shoulders & Back V-Taper' }, desc: { ru: 'Подтягивания, тяги верхнего блока и дельты.', kz: 'Тартылу, арқа және иық бұлшықеттерін нығайту.', en: 'Pull-ups, rows, and deltoid work for upper-body width.' } },
+            { id: 'w5', cat: 'strength', min: 45, kcal: 340, coach: 'Динара М.', title: { ru: 'Руки и Кор Express', kz: 'Қол және Кор Express', en: 'Arms & Core Express' }, desc: { ru: 'Бицепс, трицепс, предплечья и стабилизация пресса.', kz: 'Қол және пресс бұлшықеттеріне арналған қарқынды сессия.', en: 'Arm isolation plus deep core stability work.' } },
+            { id: 'w6', cat: 'strength', min: 55, kcal: 440, coach: 'Дамир К.', title: { ru: 'Тяжелый Железный Сплит', kz: 'Ауыр Темір Сплит', en: 'Heavy Iron Split' }, desc: { ru: 'Прогрессия нагрузок на силовых тренажерах и штангах.', kz: 'Тренажер және штангамен күш жүктемесін арттыру.', en: 'Progressive overload across machines and free weights.' } },
+            { id: 'w7', cat: 'strength', min: 45, kcal: 310, coach: 'Анель С.', title: { ru: 'Здоровая Спина и Осанка', kz: 'Сау Арқа және Қалып', en: 'Healthy Back & Posture' }, desc: { ru: 'Укрепление мышечного корсета спины без осевой перегрузки.', kz: 'Омыртқаға артық күш түсірмей арқа бұлшықетін қатайту.', en: 'Postural back strengthening with controlled resistance.' } },
+            { id: 'w8', cat: 'strength', min: 50, kcal: 390, coach: 'Азамат Т.', title: { ru: 'Гири и Маятник', kz: 'Гір және Маятник', en: 'Kettlebell Power' }, desc: { ru: 'Свинги, турецкие подъемы и жимы гирь на взрывную силу.', kz: 'Жарылғыш күш пен төзімділікке арналған гір жаттығулары.', en: 'Swings, presses, and carries for explosive strength.' } },
+            { id: 'w9', cat: 'strength', min: 50, kcal: 380, coach: 'Тимур Б.', title: { ru: 'Фуллбоди Сила', kz: 'Фуллбоди Күш', en: 'Full-Body Strength' }, desc: { ru: 'Баланс всех мышечных групп за одну тренировку.', kz: 'Бір жаттығуда барлық бұлшықет тобын пысықтау.', en: 'Complete total-body resistance workout in one session.' } },
+
+            // 2. Martial Arts & Combat (9)
+            { id: 'w10', cat: 'combat', min: 60, kcal: 560, coach: 'Нурбек О.', title: { ru: 'Олимпийский Бокс', kz: 'Олимпиадалық Бокс', en: 'Olympic Boxing' }, desc: { ru: 'Работа на лапах, мешках, постановка удара и защита.', kz: 'Соққы техникасы, қорғаныс және қаппен жұмыс.', en: 'Footwork, combinations, bag work, and defensive drills.' } },
+            { id: 'w11', cat: 'combat', min: 60, kcal: 580, coach: 'Ерлан Ж.', title: { ru: 'Кикбоксинг K-1', kz: 'Кикбоксинг K-1', en: 'Kickboxing K-1' }, desc: { ru: 'Удары руками и ногами, лоу-кики и комбинации в стойке.', kz: 'Қол және аяқ соққылары, комбинациялар.', en: 'Punches, kicks, low-kicks, and dynamic ring combinations.' } },
+            { id: 'w12', cat: 'combat', min: 60, kcal: 590, coach: 'Нурбек О.', title: { ru: 'Муай-Тай (Тайский Бокс)', kz: 'Муай-Тай', en: 'Muay Thai' }, desc: { ru: 'Техника клинча, коленей, локтей и ударов ногами.', kz: 'Клинч, тізе, шынтақ және аяқ соққылары.', en: 'Clinches, knees, elbows, kicks, and conditioning.' } },
+            { id: 'w13', cat: 'combat', min: 60, kcal: 550, coach: 'Ерлан Ж.', title: { ru: 'ММА и Грэпплинг', kz: 'ММА және Грэпплинг', en: 'MMA & Grappling' }, desc: { ru: 'Переходы стойка-партер, тейкдауны и контроль.', kz: 'Тұрыс пен партердегі әдістер және бақылау.', en: 'Takedowns, ground control, and mixed combat transitions.' } },
+            { id: 'w14', cat: 'combat', min: 60, kcal: 470, coach: 'Санжар А.', title: { ru: 'Бразильское Джиу-Джитсу (BJJ)', kz: 'Бразилиялық Джиу-Джитсу', en: 'Brazilian Jiu-Jitsu (BJJ)' }, desc: { ru: 'Борьба в партере, уходы, болевые и удушающие приемы.', kz: 'Партердегі күрес, қорғаныс және әдістер.', en: 'Ground leverage, escapes, sweeps, and submissions.' } },
+            { id: 'w15', cat: 'combat', min: 60, kcal: 510, coach: 'Санжар А.', title: { ru: 'Дзюдо и Броски', kz: 'Дзюдо және Лақтырулар', en: 'Judo & Throws' }, desc: { ru: 'Баланс, координация, подсечки и броски на татами.', kz: 'Татамидегі тепе-теңдік пен лақтыру техникасы.', en: 'Balance control, kuzushi, and judo throws on tatami.' } },
+            { id: 'w16', cat: 'combat', min: 60, kcal: 540, coach: 'Санжар А.', title: { ru: 'Вольная Борьба', kz: 'Еркін Күрес', en: 'Freestyle Wrestling' }, desc: { ru: 'Проходы в ноги, выносливость и силовая борьба.', kz: 'Төзімділік пен күрес әдістері.', en: 'Shots, sprawl defense, and wrestling conditioning.' } },
+            { id: 'w17', cat: 'combat', min: 55, kcal: 490, coach: 'Айбек Д.', title: { ru: 'Каратэ Киокушинкай', kz: 'Каратэ Киокушинкай', en: 'Kyokushin Karate' }, desc: { ru: 'Жесткие удары, кихон, ката и дух единоборств.', kz: 'Соққы күші, ката және тәртіп.', en: 'Full-contact striking fundamentals, kata, and discipline.' } },
+            { id: 'w18', cat: 'combat', min: 55, kcal: 500, coach: 'Айбек Д.', title: { ru: 'Тхэквондо и Самооборона', kz: 'Тхэквондо және Өзін-өзі қорғау', en: 'Taekwondo & Self-Defense' }, desc: { ru: 'Высокая техника ног, скорость и прикладная самооборона.', kz: 'Аяқ соққыларының жылдамдығы және өзін-өзі қорғау.', en: 'Fast kicking mechanics, agility, and practical self-defense.' } },
+
+            // 3. Pool & Aquatics 25m (9)
+            { id: 'w19', cat: 'aquatics', min: 45, kcal: 420, coach: 'Мадина Р.', title: { ru: 'Свободное Плавание 25м', kz: 'Еркін Жүзу 25м', en: 'Lap Swimming 25m' }, desc: { ru: 'Дорожки бассейна +28°C для ровного темпа и выносливости.', kz: '+28°C бассейн жолақтарында төзімділікті дамыту.', en: '25m lanes at +28°C for steady endurance and conditioning.' } },
+            { id: 'w20', cat: 'aquatics', min: 45, kcal: 390, coach: 'Мадина Р.', title: { ru: 'Аквааэробика Burn', kz: 'Аквааэробика Burn', en: 'Aqua Aerobics Burn' }, desc: { ru: 'Энергичная тренировка в воде без ударной нагрузки на суставы.', kz: 'Буынға күш түсірмейтін қарқынды су жаттығуы.', en: 'High-energy water conditioning with zero joint impact.' } },
+            { id: 'w21', cat: 'aquatics', min: 45, kcal: 440, coach: 'Алишер Н.', title: { ru: 'Аква-HIIT Интервалы', kz: 'Аква-HIIT Интервалдар', en: 'Aqua HIIT Intervals' }, desc: { ru: 'Интервальные ускорения и сопротивление воды.', kz: 'Су кедергісімен интервалдық жаттығулар.', en: 'Interval bursts using water resistance for calorie burn.' } },
+            { id: 'w22', cat: 'aquatics', min: 45, kcal: 360, coach: 'Мадина Р.', title: { ru: 'Техника Кроль и Спина', kz: 'Кроль және Шалқамен Жүзу', en: 'Freestyle & Backstroke Form' }, desc: { ru: 'Постановка дыхания, гребка и положения тела на воде.', kz: 'Тыныс алу мен қалақ техникасын жетілдіру.', en: 'Breath control, stroke mechanics, and body alignment.' } },
+            { id: 'w23', cat: 'aquatics', min: 45, kcal: 370, coach: 'Алишер Н.', title: { ru: 'Техника Брасс и Баттерфляй', kz: 'Брасс және Баттерфляй', en: 'Breaststroke & Butterfly' }, desc: { ru: 'Совершенствование сложных стилей плавания.', kz: 'Күрделі жүзу стильдерін меңгеру.', en: 'Technique refinement for breaststroke and butterfly.' } },
+            { id: 'w24', cat: 'aquatics', min: 45, kcal: 350, coach: 'Мадина Р.', title: { ru: 'Плавание для Новичков', kz: 'Жаңадан Бастаушыларға Жүзу', en: 'Learn to Swim Basics' }, desc: { ru: 'Уверенность на воде, держание на плаву и базовый гребок.', kz: 'Суда еркін жүзуді үйрену және базалық қозғалыстар.', en: 'Water confidence, floating, and beginner stroke basics.' } },
+            { id: 'w25', cat: 'aquatics', min: 45, kcal: 320, coach: 'Алишер Н.', title: { ru: 'Аква-Релакс и Спина', kz: 'Аква-Релакс және Арқа', en: 'Aqua Spine & Mobility' }, desc: { ru: 'Разгрузка позвоночника и мягкая подвижность в теплой воде.', kz: 'Жылы суда омыртқаны босаңсыту және қозғалғыштық.', en: 'Gentle spinal decompression and mobility in warm water.' } },
+            { id: 'w26', cat: 'aquatics', min: 50, kcal: 480, coach: 'Алишер Н.', title: { ru: 'Триатлон: Вода + Выносливость', kz: 'Триатлон: Су және Төзімділік', en: 'Triathlon Swim Endurance' }, desc: { ru: 'Длинные отрезки и темповые серии для пловцов и триатлетов.', kz: 'Ұзақ қашықтықтар мен қарқынды сериялар.', en: 'Tempo sets and aerobic pacing for endurance athletes.' } },
+            { id: 'w27', cat: 'aquatics', min: 40, kcal: 340, coach: 'Мадина Р.', title: { ru: 'Аква-Тонус для Девушек', kz: 'Қыздарға Арналған Аква-Тонус', en: 'Aqua Tone Women' }, desc: { ru: 'Подтянутый силуэт и бодрость в бассейне с нудлами и аквагантелями.', kz: 'Су құралдарымен денені ширату жаттығуы.', en: 'Toning water workout with aqua dumbbells and noodles.' } },
+
+            // 4. Pilates, Yoga & Mobility (9)
+            { id: 'w28', cat: 'mindbody', min: 50, kcal: 290, coach: 'Камила Е.', title: { ru: 'Пилатес на Реформерах', kz: 'Реформер Пилатес', en: 'Reformer Pilates' }, desc: { ru: 'Плавная работа с пружинами реформера для кора и осанки.', kz: 'Терең кор мен қалыпқа арналған реформер жаттығуы.', en: 'Controlled spring-resistance work for core and posture.' } },
+            { id: 'w29', cat: 'mindbody', min: 50, kcal: 270, coach: 'Камила Е.', title: { ru: 'Матовый Пилатес и Кор', kz: 'Мат Пилатес және Кор', en: 'Mat Pilates & Core' }, desc: { ru: 'Глубокие мышцы живота, тазового дна и спины.', kz: 'Іш, жамбас және арқа бұлшықеттерін нығайту.', en: 'Deep core control, breath, and spinal alignment on mat.' } },
+            { id: 'w30', cat: 'mindbody', min: 55, kcal: 280, coach: 'Айдана К.', title: { ru: 'Хатха-Йога Баланс', kz: 'Хатха-Йога Тепе-теңдік', en: 'Hatha Yoga Balance' }, desc: { ru: 'Асаны, дыхательные практики и снятие дневного стресса.', kz: 'Асаналар, тыныс алу және күйзелісті азайту.', en: 'Foundational postures, breathwork, and steady balance.' } },
+            { id: 'w31', cat: 'mindbody', min: 55, kcal: 350, coach: 'Айдана К.', title: { ru: 'Виньяса Флоу Йога', kz: 'Виньяса Флоу Йога', en: 'Vinyasa Flow Yoga' }, desc: { ru: 'Динамичный поток связок асан в ритме дыхания.', kz: 'Тыныс ырғағымен қозғалатын динамикалық йога.', en: 'Fluid movement sequences linked with mindful breathing.' } },
+            { id: 'w32', cat: 'mindbody', min: 45, kcal: 240, coach: 'Камила Е.', title: { ru: 'Аэростретчинг (Гамаки)', kz: 'Аэростретчинг (Гамак)', en: 'Aerial Stretch' }, desc: { ru: 'Мягкая вытяжка позвоночника и гибкость в полотнах.', kz: 'Гамакпен омыртқаны созу және икемділікті дамыту.', en: 'Supported flexibility and spinal release in aerial hammocks.' } },
+            { id: 'w33', cat: 'mindbody', min: 45, kcal: 230, coach: 'Айдана К.', title: { ru: 'Глубокий Стретчинг и Шпагат', kz: 'Терең Созылу және Шпагат', en: 'Deep Stretch & Splits' }, desc: { ru: 'Постепенное развитие амплитуды ног, таза и плеч.', kz: 'Аяқ, жамбас және иық икемділігін арттыру.', en: 'Progressive mobility and flexibility for hips and hamstrings.' } },
+            { id: 'w34', cat: 'mindbody', min: 40, kcal: 220, coach: 'Тимур Б.', title: { ru: 'Мобильность и Суставы', kz: 'Мобильділік және Буындар', en: 'Joint Mobility' }, desc: { ru: 'Улучшение подвижности суставов перед тяжелыми нагрузками.', kz: 'Буындардың қозғалғыштығын жақсарту.', en: 'Articular mobility drills for smooth joint range of motion.' } },
+            { id: 'w35', cat: 'mindbody', min: 50, kcal: 210, coach: 'Айдана К.', title: { ru: 'Йога Антистресс и Сон', kz: 'Антистресс Йога және Ұйқы', en: 'Restorative Yoga & Sleep' }, desc: { ru: 'Восстановительные практики и глубокое расслабление.', kz: 'Терең босаңсу және тыныш ұйқыға дайындық.', en: 'Calming restorative poses and nervous system down-regulation.' } },
+            { id: 'w36', cat: 'mindbody', min: 45, kcal: 260, coach: 'Камила Е.', title: { ru: 'Барре (Barre Sculpt)', kz: 'Барре (Barre Sculpt)', en: 'Barre Sculpt' }, desc: { ru: 'Микроимпульсы у станка для выносливости и грации.', kz: 'Денені сымбатты етуге арналған станок жаттығулары.', en: 'Low-impact ballet-inspired pulses for endurance and tone.' } },
+
+            // 5. Cardio, Dance & Functional (9)
+            { id: 'w37', cat: 'cardio', min: 45, kcal: 520, coach: 'Ерлан Ж.', title: { ru: 'Кроссфит и WOD', kz: 'Кроссфит және WOD', en: 'CrossFit & WOD' }, desc: { ru: 'Комплексы дня на силу, скорость и выносливость.', kz: 'Күш, жылдамдық және төзімділікке арналған WOD кешені.', en: 'Daily high-intensity functional conditioning workouts.' } },
+            { id: 'w38', cat: 'cardio', min: 40, kcal: 490, coach: 'Динара М.', title: { ru: 'HIIT и Табата', kz: 'HIIT және Табата', en: 'HIIT & Tabata' }, desc: { ru: 'Короткие взрывные интервалы для активного жиросжигания.', kz: 'Май жағуға арналған қысқа интервалдық жаттығулар.', en: 'Fast interval bursts designed for high calorie expenditure.' } },
+            { id: 'w39', cat: 'cardio', min: 45, kcal: 540, coach: 'Динара М.', title: { ru: 'Сайклинг (Cyber Cycle)', kz: 'Сайклинг (Cyber Cycle)', en: 'Cyber Indoor Cycling' }, desc: { ru: 'Велотренировка под мощный бит с подъемами и спринтами.', kz: 'Ырғақты музыкамен веложаттығу және спринттер.', en: 'Rhythm-driven indoor cycling with climbs and sprints.' } },
+            { id: 'w40', cat: 'cardio', min: 45, kcal: 460, coach: 'Анель С.', title: { ru: 'Функциональный Круг', kz: 'Функционалды Шеңбер', en: 'Functional Circuit' }, desc: { ru: 'Станции с греблей, канатами, медболами и тумбами.', kz: 'Ескек, арқан және медболмен шеңберлік жаттығу.', en: 'Station-based conditioning with rowers, ropes, and sleds.' } },
+            { id: 'w41', cat: 'cardio', min: 50, kcal: 430, coach: 'Айдана К.', title: { ru: 'Зумба и Латина Дэнс', kz: 'Зумба және Латина Биі', en: 'Zumba & Latin Dance' }, desc: { ru: 'Зажигательные танцевальные связки и кардио-драйв.', kz: 'Көңілді би байламдары және кардио.', en: 'Upbeat dance choreography and lively cardio rhythm.' } },
+            { id: 'w42', cat: 'cardio', min: 50, kcal: 420, coach: 'Айдана К.', title: { ru: 'Hip-Hop и Street Dance', kz: 'Hip-Hop және Street Dance', en: 'Hip-Hop & Street Dance' }, desc: { ru: 'Уличная хореография, грув и пластика.', kz: 'Көше биінің хореографиясы және ырғағы.', en: 'Street choreography, groove, and rhythm control.' } },
+            { id: 'w43', cat: 'cardio', min: 45, kcal: 450, coach: 'Динара М.', title: { ru: 'Степ-Аэробика Драйв', kz: 'Степ-Аэробика Драйв', en: 'Step Aerobics Drive' }, desc: { ru: 'Динамичная работа на степ-платформе для координации и ног.', kz: 'Степ-платформада үйлесімділік пен аяққа арналған кардио.', en: 'Energetic step-platform choreography for coordination and legs.' } },
+            { id: 'w44', cat: 'cardio', min: 45, kcal: 470, coach: 'Тимур Б.', title: { ru: 'Гребля и Кардио-Микс', kz: 'Ескек және Кардио-Микс', en: 'Row & Cardio Mix' }, desc: { ru: 'Гребные тренажеры, лыжный эргометр и бег.', kz: 'Ескек және кардио тренажерлеріндегі жаттығу.', en: 'Ergometer rowing, ski sprints, and steady aerobic intervals.' } },
+            { id: 'w45', cat: 'cardio', min: 45, kcal: 450, coach: 'Ерлан Ж.', title: { ru: 'Бокс-Кардио (Без Спарингов)', kz: 'Бокс-Кардио', en: 'Box-Cardio (No Sparring)' }, desc: { ru: 'Ударная кардио-выносливость на мешках и лапах.', kz: 'Спаррингсіз соққылы кардио-жаттығу.', en: 'Non-contact bag and pad cardio for stamina and speed.' } },
+
+            // 6. Recovery & Spa/Hammam (9)
+            { id: 'w46', cat: 'recovery', min: 45, kcal: 140, coach: 'Мадина Р.', title: { ru: 'Турецкий Хаммам Релакс', kz: 'Түрік Хаммамы Релакс', en: 'Turkish Hammam Relax' }, desc: { ru: 'Мягкий пар и тепло для глубокого расслабления мышц.', kz: 'Бұлшықетті босаңсытатын жұмсақ бу және жылу.', en: 'Warm steam session to unwind muscles after heavy training.' } },
+            { id: 'w47', cat: 'recovery', min: 40, kcal: 150, coach: 'Дамир К.', title: { ru: 'Финская Сауна и Контраст', kz: 'Фин Саунасы', en: 'Finnish Sauna Session' }, desc: { ru: 'Сухой жар и контрастное восстановление.', kz: 'Құрғақ бу және қалпына келу.', en: 'Dry heat recovery sessions for circulation and relaxation.' } },
+            { id: 'w48', cat: 'recovery', min: 40, kcal: 180, coach: 'Камила Е.', title: { ru: 'МФР и Ролл-Релиз', kz: 'МФР және Ролл-Релиз', en: 'Myofascial Roll Release' }, desc: { ru: 'Миофасциальный релиз на роллах и мячах для снятия зажимов.', kz: 'Роллмен бұлшықет түйіндерін тарқату.', en: 'Foam-roller release to ease tightness and soreness.' } },
+            { id: 'w49', cat: 'recovery', min: 50, kcal: 160, coach: 'Анель С.', title: { ru: 'Спортивный Массаж (Зона)', kz: 'Спорттық Массаж', en: 'Sports Massage Session' }, desc: { ru: 'Проработка перегруженных групп мышц после тренировок.', kz: 'Жаттығудан кейінгі бұлшықетке арналған массаж.', en: 'Targeted massage to relieve post-workout muscle tension.' } },
+            { id: 'w50', cat: 'recovery', min: 35, kcal: 130, coach: 'Айдана К.', title: { ru: 'Дыхательная Практика и Антистресс', kz: 'Тыныс Алу және Антистресс', en: 'Breathwork & De-Stress' }, desc: { ru: 'Медленное дыхание для снижения пульса и уровня стресса.', kz: 'Тынысты баяулату және күйзелісті азайту.', en: 'Guided breathing routines for calm focus and recovery.' } },
+            { id: 'w51', cat: 'recovery', min: 45, kcal: 150, coach: 'Мадина Р.', title: { ru: 'Термальный СПА-Круг', kz: 'Термальды СПА-Шеңбер', en: 'Thermal SPA Circuit' }, desc: { ru: 'Чередование тепла, отдыха и легкой растяжки.', kz: 'Жылу, демалыс және жеңіл созылу кешені.', en: 'Alternating warmth, rest, and gentle recovery mobility.' } },
+            { id: 'w52', cat: 'recovery', min: 40, kcal: 140, coach: 'Тимур Б.', title: { ru: 'Восстановление Ног После Бега', kz: 'Жүгіруден Кейін Аяқты Қалпына Келтіру', en: 'Leg Recovery Flow' }, desc: { ru: 'Снятие усталости и отёчности в икрах и стопах.', kz: 'Балтыр мен табан шаршауын басу.', en: 'Lower-leg release and mobility after running or cycling.' } },
+            { id: 'w53', cat: 'recovery', min: 40, kcal: 130, coach: 'Камила Е.', title: { ru: 'Разгрузка Шеи и Плеч', kz: 'Мойын және Иықты Босаңсыту', en: 'Neck & Shoulder Unwind' }, desc: { ru: 'Снятие напряжения после работы за компьютером и телефоном.', kz: 'Мойын және иық сіресуін жазу.', en: 'Tension relief for neck, traps, and upper shoulders.' } },
+            { id: 'w54', cat: 'recovery', min: 45, kcal: 140, coach: 'Айдана К.', title: { ru: 'Вечерний Релакс Перед Сном', kz: 'Ұйқы Алдындағы Кешкі Релакс', en: 'Evening Wind-Down' }, desc: { ru: 'Спокойная практика для перехода к глубокому сну.', kz: 'Терең ұйқыға дайындайтын тыныш кешкі тәжірибе.', en: 'Gentle evening wind-down routine for restful sleep.' } }
+        ];
+
+        const DAYS_OF_WEEK = [
+            { id: 'mon', label: { ru: 'ПН', kz: 'ДС', en: 'MON' }, full: { ru: 'Понедельник', kz: 'Дүйсенбі', en: 'Monday' } },
+            { id: 'tue', label: { ru: 'ВТ', kz: 'СС', en: 'TUE' }, full: { ru: 'Вторник', kz: 'Сейсенбі', en: 'Tuesday' } },
+            { id: 'wed', label: { ru: 'СР', kz: 'СР', en: 'WED' }, full: { ru: 'Среда', kz: 'Сәрсенбі', en: 'Wednesday' } },
+            { id: 'thu', label: { ru: 'ЧТ', kz: 'БС', en: 'THU' }, full: { ru: 'Четверг', kz: 'Бейсенбі', en: 'Thursday' } },
+            { id: 'fri', label: { ru: 'ПТ', kz: 'ЖМ', en: 'FRI' }, full: { ru: 'Пятница', kz: 'Жұма', en: 'Friday' } },
+            { id: 'sat', label: { ru: 'СБ', kz: 'СБ', en: 'SAT' }, full: { ru: 'Суббота', kz: 'Сенбі', en: 'Saturday' } },
+            { id: 'sun', label: { ru: 'ВС', kz: 'ЖС', en: 'SUN' }, full: { ru: 'Воскресенье', kz: 'Жексенбі', en: 'Sunday' } }
+        ];
+
+        const DAILY_TIMES = [
+            '06:30', '07:00', '07:30', '08:00', '08:30', '09:00', '09:30', '10:00', '10:30',
+            '11:00', '11:30', '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00',
+            '15:30', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30',
+            '20:00', '20:30', '21:00', '21:30', '22:00', '22:30', '07:15', '08:15', '09:15',
+            '10:15', '11:15', '12:15', '13:15', '14:15', '15:15', '16:15', '17:15', '18:15',
+            '19:15', '20:15', '21:15', '06:45', '07:45', '17:45', '18:45', '19:45', '20:45'
+        ];
+
+        const AI_GOALS = [
+            { id: 'weight_loss', label: { ru: 'Похудеть', kz: 'Арықтау', en: 'Lose Weight' } },
+            { id: 'muscle_gain', label: { ru: 'Набрать массу', kz: 'Масса жинау', en: 'Build Muscle' } },
+            { id: 'conditioning', label: { ru: 'Выносливость и тонус', kz: 'Төзімділік', en: 'Stamina & Tone' } },
+            { id: 'back_health', label: { ru: 'Здоровая спина', kz: 'Сау арқа', en: 'Healthy Back' } },
+            { id: 'self_defense', label: { ru: 'Самооборона и бой', kz: 'Өзін-өзі қорғау', en: 'Self-Defense' } },
+            { id: 'recovery', label: { ru: 'Антистресс и СПА', kz: 'Антистресс, СПА', en: 'Stress Relief & SPA' } }
+        ];
+
+        // ---------------------------------------------------------------------
+        // C. APPLICATION STATE
+        // ---------------------------------------------------------------------
+        let currentLang = localStorage.getItem('apex_pulse_lang_v1') || 'ru';
+        if (!I18N[currentLang]) currentLang = 'ru';
+
+        let activeCatalogCategory = 'all';
+        let activeScheduleDay = 'mon';
+        let activeScheduleTime = 'all';
+        let activeBillingPeriod = 1;
+        let aiGender = 'male';
+        let aiGoalId = 'weight_loss';
+
+        const APEX_AI_KEY_STORAGE = 'apex_pulse_assistant_api_key_v1';
+        let apexAiApiKey = localStorage.getItem(APEX_AI_KEY_STORAGE) || '';
+        let apexAiOpen = false;
+        let apexAiMessages = [];
+        let apexAiBusy = false;
+        let speechRec = null;
+        let isListeningSpeech = false;
+
+        let assistantContext = {
+            heightCm: null,
+            weightKg: null,
+            bmi: null,
+            goal: null,
+            topic: null,
+            preferredTime: null,
+            lastWorkoutId: null
+        };
+
+        let userBookings = [];
+        try {
+            const raw = JSON.parse(localStorage.getItem('apex_pulse_bookings_v1') || '[]');
+            if (Array.isArray(raw)) userBookings = raw;
+        } catch (e) {
+            userBookings = [];
+        }
+
+        // ---------------------------------------------------------------------
+        // D. HELPERS & NAVIGATION
+        // ---------------------------------------------------------------------
+        function showToast(msg) {
+            const el = document.getElementById('toast-banner');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window.__apexToastTimer);
+            window.__apexToastTimer = setTimeout(() => {
+                el.classList.add('hidden');
+            }, 2800);
+        }
+
+        function scrollToSection(selector) {
+            const target = document.querySelector(selector);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function scrollFromAssistant(selector) {
+            toggleApexAiChat(false);
+            scrollToSection(selector);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatAssistantText(text) {
+            return escapeHtml(text)
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-lime font-bold">$1</strong>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function getTimeBucket(hhmm) {
+            const hour = parseInt(hhmm.split(':')[0], 10);
+            if (hour < 12) return 'morning';
+            if (hour < 17) return 'day';
+            return 'evening';
+        }
+
+        // ---------------------------------------------------------------------
+        // E. LANGUAGE SWITCHING (RU / KZ / EN)
+        // ---------------------------------------------------------------------
+        function setLanguage(lang) {
+            if (!I18N[lang]) return;
+            currentLang = lang;
+            localStorage.setItem('apex_pulse_lang_v1', lang);
+            document.documentElement.lang = lang;
+
+            ['ru', 'kz', 'en'].forEach(code => {
+                const btn = document.getElementById(`lang-btn-${code}`);
+                if (!btn) return;
+                if (code === lang) {
+                    btn.className = 'lang-btn px-2.5 py-1 rounded-lg font-mono text-xs font-extrabold bg-lime text-void transition-colors';
+                } else {
+                    btn.className = 'lang-btn px-2.5 py-1 rounded-lg font-mono text-xs font-extrabold text-zinc-300 hover:text-white transition-colors';
+                }
+            });
+
+            const dict = I18N[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key] !== undefined) {
+                    el.placeholder = dict[key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                const key = el.getAttribute('data-i18n-title');
+                if (dict[key] !== undefined) {
+                    el.title = dict[key];
+                }
+            });
+
+            renderCatalogTabs();
+            renderCatalog();
+            renderAiGoalButtons();
+            calculateAiPlan();
+            renderScheduleDayTabs();
+            renderScheduleTimeTabs();
+            renderSchedule();
+            updatePricingDisplay();
+            populateBookingSelects();
+            renderBookingsDrawer();
+            updateApexAiEngineBadge();
+            renderApexAiQuickPrompts();
+
+            if (apexAiMessages.length > 0 && apexAiMessages[0].isWelcome) {
+                apexAiMessages[0].html = dict.ai_welcome;
+            }
+            renderApexAiMessages();
+        }
+
+        // ---------------------------------------------------------------------
+        // F. 54-SESSION CATALOG RENDERING & FILTERS
+        // ---------------------------------------------------------------------
+        function renderCatalogTabs() {
+            const container = document.getElementById('catalog-category-tabs');
+            if (!container) return;
+
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = activeCatalogCategory === cat.id;
+                const cls = isActive
+                    ? 'bg-lime text-void border-2 border-white shadow-brutalSm'
+                    : 'bg-void hover:bg-surfaceLight text-zinc-300 hover:text-white border border-zinc-700';
+                return `
+                    <button type="button" onclick="selectCatalogCategory('${cat.id}')" class="shrink-0 px-3.5 py-2 rounded-xl font-mono text-xs font-extrabold transition-colors ${cls}">
+                        ${escapeHtml(cat.name[currentLang])}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCatalogCategory(catId) {
+            activeCatalogCategory = catId;
+            renderCatalogTabs();
+            renderCatalog();
+        }
+
+        function resetCatalogFilters() {
+            activeCatalogCategory = 'all';
+            const searchInput = document.getElementById('catalog-search-input');
+            if (searchInput) searchInput.value = '';
+            renderCatalogTabs();
+            renderCatalog();
+        }
+
+        function getCategoryBadgeLabel(catId) {
+            const found = CATEGORIES.find(c => c.id === catId);
+            return found ? found.name[currentLang] : catId;
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            const countLabel = document.getElementById('catalog-count-label');
+            const searchInput = document.getElementById('catalog-search-input');
+            if (!grid) return;
+
+            const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            const filtered = WORKOUTS_54.filter(w => {
+                const matchCat = activeCatalogCategory === 'all' || w.cat === activeCatalogCategory;
+                if (!matchCat) return false;
+                if (!q) return true;
+                const haystack = `${w.title.ru} ${w.title.kz} ${w.title.en} ${w.desc.ru} ${w.desc.kz} ${w.desc.en} ${w.coach}`.toLowerCase();
+                return haystack.includes(q);
+            });
+
+            if (countLabel) countLabel.textContent = String(filtered.length);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-surface border-2 border-zinc-700 rounded-2xl p-8 text-center font-mono text-sm text-zinc-400">
+                        Ничего не найдено по запросу «${escapeHtml(q)}». Попробуйте сбросить фильтр.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(w => {
+                const badgeColorMap = {
+                    strength: 'text-lime border-lime/40',
+                    combat: 'text-crimson border-crimson/40',
+                    aquatics: 'text-cyber border-cyber/40',
+                    mindbody: 'text-violetPulse border-violetPulse/40',
+                    cardio: 'text-solar border-solar/40',
+                    recovery: 'text-cyber border-cyber/40'
+                };
+                const badgeCls = badgeColorMap[w.cat] || 'text-lime border-zinc-700';
+
+                return `
+                    <div class="bg-surface hover:bg-surfaceLight border-2 border-white rounded-2xl p-4 flex flex-col justify-between transition-colors">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="font-mono text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-void border ${badgeCls}">
+                                    ${escapeHtml(getCategoryBadgeLabel(w.cat))}
+                                </span>
+                                <span class="font-mono text-[11px] text-zinc-400">
+                                    ${w.min} мин • ~${w.kcal} ккал
+                                </span>
+                            </div>
+                            <h3 class="font-display font-black text-lg text-white leading-snug">
+                                ${escapeHtml(w.title[currentLang])}
+                            </h3>
+                            <p class="text-xs text-zinc-300 mt-1.5 leading-relaxed">
+                                ${escapeHtml(w.desc[currentLang])}
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 pt-4 mt-4 border-t border-zinc-800">
+                            <span class="font-mono text-[11px] text-zinc-400">
+                                👤 ${escapeHtml(w.coach)}
+                            </span>
+                            <button type="button" onclick="openBookingWithClass('${w.id}')" class="btn-brutal bg-lime hover:bg-cyber text-void font-mono text-xs font-black px-3.5 py-1.5 rounded-xl border border-white" data-i18n="btn_book_class">
+                                ${I18N[currentLang].btn_book_class}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ---------------------------------------------------------------------
+        // G. AI GOAL BUILDER (BMI, CALORIES, TIMELINE, RECOMMENDED CLASSES)
+        // ---------------------------------------------------------------------
+        function setAiGender(gender) {
+            aiGender = gender;
+            const mBtn = document.getElementById('gender-btn-male');
+            const fBtn = document.getElementById('gender-btn-female');
+            if (mBtn && fBtn) {
+                mBtn.className = gender === 'male'
+                    ? 'py-2 px-3 rounded-xl font-mono text-xs font-extrabold border-2 border-white bg-lime text-void transition-colors'
+                    : 'py-2 px-3 rounded-xl font-mono text-xs font-extrabold border-2 border-zinc-700 bg-void text-zinc-300 hover:text-white transition-colors';
+                fBtn.className = gender === 'female'
+                    ? 'py-2 px-3 rounded-xl font-mono text-xs font-extrabold border-2 border-white bg-cyber text-void transition-colors'
+                    : 'py-2 px-3 rounded-xl font-mono text-xs font-extrabold border-2 border-zinc-700 bg-void text-zinc-300 hover:text-white transition-colors';
+            }
+            calculateAiPlan();
+        }
+
+        function renderAiGoalButtons() {
+            const container = document.getElementById('ai-goal-buttons');
+            if (!container) return;
+
+            container.innerHTML = AI_GOALS.map(g => {
+                const active = aiGoalId === g.id;
+                const cls = active
+                    ? 'bg-lime text-void border-2 border-white font-black'
+                    : 'bg-void hover:bg-surfaceLight text-zinc-200 border border-zinc-700 font-bold';
+                return `
+                    <button type="button" onclick="selectAiGoal('${g.id}')" class="px-3 py-2 rounded-xl font-mono text-xs text-left transition-colors ${cls}">
+                        ${escapeHtml(g.label[currentLang])}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectAiGoal(goalId) {
+            aiGoalId = goalId;
+            renderAiGoalButtons();
+            calculateAiPlan();
+        }
+
+        function calculateAiPlan() {
+            const hSlider = document.getElementById('ai-height-slider');
+            const wSlider = document.getElementById('ai-weight-slider');
+            const tSlider = document.getElementById('ai-target-slider');
+            const aSlider = document.getElementById('ai-age-slider');
+            const lvlSelect = document.getElementById('ai-level-select');
+            if (!hSlider || !wSlider || !tSlider || !aSlider) return;
+
+            const heightCm = parseInt(hSlider.value, 10) || 175;
+            const weightKg = parseInt(wSlider.value, 10) || 82;
+            const targetKg = parseInt(tSlider.value, 10) || 74;
+            const age = parseInt(aSlider.value, 10) || 28;
+            const level = lvlSelect ? lvlSelect.value : 'intermediate';
+
+            document.getElementById('ai-height-val').textContent = `${heightCm} см`;
+            document.getElementById('ai-weight-val').textContent = `${weightKg} кг`;
+            document.getElementById('ai-target-val').textContent = `${targetKg} кг`;
+            document.getElementById('ai-age-val').textContent = `${age} лет`;
+
+            const hMeters = heightCm / 100;
+            const bmi = (weightKg / (hMeters * hMeters)).toFixed(1);
+            const bmiNum = parseFloat(bmi);
+
+            const bmiBadge = document.getElementById('ai-bmi-badge');
+            if (bmiBadge) bmiBadge.textContent = `ИМТ: ${bmi}`;
+
+            // Mifflin-St Jeor BMR * moderate activity factor
+            const bmr = (10 * weightKg) + (6.25 * heightCm) - (5 * age) + (aiGender === 'male' ? 5 : -161);
+            const mult = level === 'beginner' ? 1.38 : (level === 'advanced' ? 1.58 : 1.48);
+            const tdee = Math.round(bmr * mult);
+
+            let kcalTarget = tdee;
+            let freqPerWeek = 4;
+            let recIds = ['w1', 'w21', 'w28', 'w39'];
+            let statusMsg = '';
+
+            const weightDiff = Math.abs(weightKg - targetKg);
+
+            if (aiGoalId === 'weight_loss') {
+                kcalTarget = Math.max(1450, tdee - 420);
+                freqPerWeek = level === 'beginner' ? 3 : 4;
+                const weeks = weightDiff > 0 ? Math.max(3, Math.ceil(weightDiff / 0.65)) : 6;
+                document.getElementById('ai-res-weeks').textContent = `${weeks} нед`;
+                recIds = bmiNum >= 29 ? ['w20', 'w21', 'w28', 'w46'] : ['w39', 'w38', 'w21', 'w28'];
+                statusMsg = `Фокус на плавное снижение веса (${weightKg} → ${targetKg} кг) с сохранением мышц и бережным отношением к суставам.`;
+            } else if (aiGoalId === 'muscle_gain') {
+                kcalTarget = tdee + 340;
+                freqPerWeek = level === 'beginner' ? 3 : 4;
+                const weeks = weightDiff > 0 ? Math.max(4, Math.ceil(weightDiff / 0.35)) : 8;
+                document.getElementById('ai-res-weeks').textContent = `${weeks} нед`;
+                recIds = ['w1', 'w2', 'w4', 'w9'];
+                statusMsg = `Фокус на рост мышечной силы и массы (${weightKg} → ${targetKg} кг): базовые движения + восстановление.`;
+            } else if (aiGoalId === 'back_health') {
+                kcalTarget = tdee;
+                freqPerWeek = 3;
+                document.getElementById('ai-res-weeks').textContent = `6–8 нед`;
+                recIds = ['w7', 'w28', 'w25', 'w32'];
+                statusMsg = `Фокус на разгрузку позвоночника, укрепление кора и выравнивание осанки без ударных нагрузок.`;
+            } else if (aiGoalId === 'self_defense') {
+                kcalTarget = Math.max(1600, tdee - 150);
+                freqPerWeek = 4;
+                document.getElementById('ai-res-weeks').textContent = `8–12 нед`;
+                recIds = ['w10', 'w11', 'w13', 'w37'];
+                statusMsg = `Фокус на координацию, скорость, выносливость и прикладные навыки на татами и ринге.`;
+            } else if (aiGoalId === 'recovery') {
+                kcalTarget = tdee;
+                freqPerWeek = 3;
+                document.getElementById('ai-res-weeks').textContent = `4 нед`;
+                recIds = ['w46', 'w30', 'w35', 'w25'];
+                statusMsg = `Фокус на восстановление нервной системы, подвижность, сон и снятие мышечных зажимов.`;
+            } else {
+                kcalTarget = tdee - 150;
+                freqPerWeek = 4;
+                const weeks = weightDiff > 0 ? Math.max(4, Math.ceil(weightDiff / 0.5)) : 8;
+                document.getElementById('ai-res-weeks').textContent = `${weeks} нед`;
+                recIds = ['w37', 'w19', 'w40', 'w29'];
+                statusMsg = `Фокус на общую выносливость, кардио-тонус и гармоничную физическую форму.`;
+            }
+
+            document.getElementById('ai-res-kcal').textContent = kcalTarget.toLocaleString('ru-RU');
+            document.getElementById('ai-res-freq').textContent = `${freqPerWeek}× / нед`;
+
+            const statusEl = document.getElementById('ai-status-text');
+            if (statusEl) {
+                statusEl.innerHTML = `${escapeHtml(statusMsg)} <span class="font-mono text-xs text-cyber block mt-1">BMR ~${Math.round(bmr)} ккал • ИМТ ${bmi}</span>`;
+            }
+
+            const recList = document.getElementById('ai-recommended-list');
+            if (recList) {
+                recList.innerHTML = recIds.map(id => {
+                    const item = WORKOUTS_54.find(w => w.id === id);
+                    if (!item) return '';
+                    return `
+                        <div class="bg-void border border-zinc-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="font-display font-bold text-sm text-white truncate">${escapeHtml(item.title[currentLang])}</div>
+                                <div class="font-mono text-[11px] text-zinc-400">${item.min} мин • ~${item.kcal} ккал • ${escapeHtml(item.coach)}</div>
+                            </div>
+                            <button type="button" onclick="openBookingWithClass('${item.id}')" class="bg-lime hover:bg-cyber text-void font-mono text-[11px] font-black px-3 py-1.5 rounded-lg shrink-0 transition-colors">
+                                ${I18N[currentLang].btn_book_class}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // H. DAILY SCHEDULE GENERATOR (54 SLOTS PER DAY / 378 PER WEEK)
+        // ---------------------------------------------------------------------
+        function renderScheduleDayTabs() {
+            const container = document.getElementById('schedule-day-tabs');
+            if (!container) return;
+
+            container.innerHTML = DAYS_OF_WEEK.map(d => {
+                const active = activeScheduleDay === d.id;
+                const cls = active
+                    ? 'bg-solar text-void border-2 border-white font-black shadow-brutalSm'
+                    : 'bg-void hover:bg-surfaceLight text-zinc-300 border border-zinc-700 font-bold';
+                return `
+                    <button type="button" onclick="selectScheduleDay('${d.id}')" class="py-2 px-3 rounded-xl font-mono text-xs text-center transition-colors ${cls}">
+                        ${escapeHtml(d.label[currentLang])} <span class="hidden sm:inline opacity-80">• ${escapeHtml(d.full[currentLang])}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectScheduleDay(dayId) {
+            activeScheduleDay = dayId;
+            renderScheduleDayTabs();
+            renderSchedule();
+        }
+
+        function renderScheduleTimeTabs() {
+            const container = document.getElementById('schedule-time-tabs');
+            if (!container) return;
+            const dict = I18N[currentLang];
+
+            const blocks = [
+                { id: 'all', label: dict.time_all },
+                { id: 'morning', label: dict.time_morning },
+                { id: 'day', label: dict.time_day },
+                { id: 'evening', label: dict.time_evening }
+            ];
+
+            container.innerHTML = blocks.map(b => {
+                const active = activeScheduleTime === b.id;
+                const cls = active
+                    ? 'bg-cyber text-void border-2 border-white font-black'
+                    : 'bg-void hover:bg-surfaceLight text-zinc-300 border border-zinc-700 font-bold';
+                return `
+                    <button type="button" onclick="selectScheduleTime('${b.id}')" class="px-3 py-1.5 rounded-xl font-mono text-xs transition-colors ${cls}">
+                        ${escapeHtml(b.label)}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectScheduleTime(timeBucket) {
+            activeScheduleTime = timeBucket;
+            renderScheduleTimeTabs();
+            renderSchedule();
+        }
+
+        function buildDailyScheduleSlots(dayId) {
+            const dayIndex = DAYS_OF_WEEK.findIndex(d => d.id === dayId);
+            const offset = dayIndex >= 0 ? dayIndex * 7 : 0;
+
+            return DAILY_TIMES.map((timeStr, idx) => {
+                const workout = WORKOUTS_54[(idx + offset) % WORKOUTS_54.length];
+                const spots = ((idx * 3 + dayIndex * 2) % 9) + 2;
+                return {
+                    id: `${dayId}-${timeStr}-${workout.id}`,
+                    day: dayId,
+                    time: timeStr,
+                    bucket: getTimeBucket(timeStr),
+                    workout,
+                    spots
+                };
+            });
+        }
+
+        function renderSchedule() {
+            const grid = document.getElementById('schedule-grid');
+            const countLabel = document.getElementById('schedule-count-label');
+            const catSelect = document.getElementById('schedule-cat-select');
+            if (!grid) return;
+
+            const selectedCat = catSelect ? catSelect.value : 'all';
+            const daySlots = buildDailyScheduleSlots(activeScheduleDay);
+
+            const filtered = daySlots.filter(slot => {
+                const matchTime = activeScheduleTime === 'all' || slot.bucket === activeScheduleTime;
+                const matchCat = selectedCat === 'all' || slot.workout.cat === selectedCat;
+                return matchTime && matchCat;
+            });
+
+            if (countLabel) countLabel.textContent = String(filtered.length);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-surface border border-zinc-700 rounded-2xl p-6 text-center font-mono text-xs text-zinc-400">
+                        Нет слотов по выбранным параметрам времени и категории.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(slot => `
+                <div class="bg-surface hover:bg-surfaceLight border border-zinc-700 hover:border-white rounded-2xl p-3.5 flex items-center justify-between gap-3 transition-colors">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="bg-void border border-zinc-700 rounded-xl px-2.5 py-2 font-mono text-xs font-black text-lime shrink-0">
+                            ${slot.time}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-display font-bold text-sm text-white truncate">
+                                ${escapeHtml(slot.workout.title[currentLang])}
+                            </div>
+                            <div class="font-mono text-[11px] text-zinc-400 truncate">
+                                ${escapeHtml(slot.workout.coach)} • <span class="text-cyber">${slot.spots} ${I18N[currentLang].spots_left}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="openBookingModal({ workoutId: '${slot.workout.id}', dayId: '${slot.day}', time: '${slot.time}' })" class="bg-lime hover:bg-cyber text-void font-mono text-xs font-black px-3 py-1.5 rounded-xl shrink-0 transition-colors">
+                        ${I18N[currentLang].btn_book_class}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ---------------------------------------------------------------------
+        // I. AFFORDABLE AKTAU PRICING (1 / 3 / 12 MONTHS)
+        // ---------------------------------------------------------------------
+        function setBillingPeriod(months) {
+            activeBillingPeriod = months;
+            [1, 3, 12].forEach(m => {
+                const btn = document.getElementById(`period-btn-${m}`);
+                if (!btn) return;
+                btn.className = m === months
+                    ? 'period-btn px-4 py-2 rounded-xl font-mono text-xs font-extrabold bg-lime text-void transition-colors'
+                    : 'period-btn px-4 py-2 rounded-xl font-mono text-xs font-extrabold text-zinc-300 hover:text-white transition-colors';
+            });
+            updatePricingDisplay();
+        }
+
+        function updatePricingDisplay() {
+            const discount = activeBillingPeriod === 12 ? 0.70 : (activeBillingPeriod === 3 ? 0.85 : 1.0);
+            const plans = [
+                { key: 'start', baseMonthly: 9900 },
+                { key: 'all', baseMonthly: 19000 },
+                { key: 'pro', baseMonthly: 32000 }
+            ];
+
+            plans.forEach(p => {
+                const monthly = Math.round((p.baseMonthly * discount) / 100) * 100;
+                const total = monthly * activeBillingPeriod;
+                const priceEl = document.getElementById(`price-${p.key}`);
+                const totalEl = document.getElementById(`total-${p.key}`);
+                if (priceEl) priceEl.textContent = `${monthly.toLocaleString('ru-RU')} ₸`;
+                if (totalEl) {
+                    totalEl.textContent = `Итого за ${activeBillingPeriod} мес: ${total.toLocaleString('ru-RU')} ₸`;
+                }
+            });
+        }
+
+        // ---------------------------------------------------------------------
+        // J. BOOKING MODAL, QR PASS GENERATOR & 'MY BOOKINGS' DRAWER
+        // ---------------------------------------------------------------------
+        function populateBookingSelects() {
+            const wSelect = document.getElementById('book-workout');
+            const dSelect = document.getElementById('book-day');
+            if (wSelect) {
+                const prevVal = wSelect.value;
+                wSelect.innerHTML = WORKOUTS_54.map(w => `
+                    <option value="${w.id}">${escapeHtml(w.title[currentLang])}</option>
+                `).join('');
+                if (prevVal) wSelect.value = prevVal;
+            }
+            if (dSelect) {
+                const prevDay = dSelect.value;
+                dSelect.innerHTML = DAYS_OF_WEEK.map(d => `
+                    <option value="${d.id}">${escapeHtml(d.full[currentLang])}</option>
+                `).join('');
+                if (prevDay) dSelect.value = prevDay;
+            }
+        }
+
+        function openBookingModal(opts = {}) {
+            populateBookingSelects();
+            resetBookingModalForm();
+
+            if (opts.workoutId) {
+                const wEl = document.getElementById('book-workout');
+                if (wEl) wEl.value = opts.workoutId;
+            }
+            if (opts.planName) {
+                const pEl = document.getElementById('book-plan');
+                if (pEl) pEl.value = opts.planName;
+            }
+            if (opts.dayId) {
+                const dEl = document.getElementById('book-day');
+                if (dEl) dEl.value = opts.dayId;
+            }
+            if (opts.time) {
+                const tEl = document.getElementById('book-time');
+                if (tEl) {
+                    const exists = Array.from(tEl.options).some(o => o.value === opts.time);
+                    if (!exists) {
+                        const opt = document.createElement('option');
+                        opt.value = opts.time;
+                        opt.textContent = opts.time;
+                        tEl.appendChild(opt);
+                    }
+                    tEl.value = opts.time;
+                }
+            }
+
+            const modal = document.getElementById('booking-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function openBookingWithClass(workoutId) {
+            openBookingModal({ workoutId });
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function resetBookingModalForm() {
+            const form = document.getElementById('booking-form');
+            const qrBox = document.getElementById('booking-qr-result');
+            if (form) form.classList.remove('hidden');
+            if (qrBox) qrBox.classList.add('hidden');
+        }
+
+        function drawQrCodeOnCanvas(canvas, payloadText) {
+            if (!canvas || !canvas.getContext) return;
+            const ctx = canvas.getContext('2d');
+            const size = 148;
+            canvas.width = size;
+            canvas.height = size;
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, size, size);
+
+            const cells = 21;
+            const margin = 10;
+            const cellSize = Math.floor((size - margin * 2) / cells);
+
+            let hash = 2166136261;
+            for (let i = 0; i < payloadText.length; i++) {
+                hash ^= payloadText.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+
+            function drawFinder(ox, oy) {
+                ctx.fillStyle = '#070709';
+                ctx.fillRect(ox, oy, cellSize * 7, cellSize * 7);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(ox + cellSize, oy + cellSize, cellSize * 5, cellSize * 5);
+                ctx.fillStyle = '#070709';
+                ctx.fillRect(ox + cellSize * 2, oy + cellSize * 2, cellSize * 3, cellSize * 3);
+            }
+
+            drawFinder(margin, margin);
+            drawFinder(margin + (cells - 7) * cellSize, margin);
+            drawFinder(margin, margin + (cells - 7) * cellSize);
+
+            ctx.fillStyle = '#070709';
+            for (let r = 0; r < cells; r++) {
+                for (let c = 0; c < cells; c++) {
+                    const inTopLeft = r < 8 && c < 8;
+                    const inTopRight = r < 8 && c >= cells - 8;
+                    const inBottomLeft = r >= cells - 8 && c < 8;
+                    if (inTopLeft || inTopRight || inBottomLeft) continue;
+
+                    const mix = (hash ^ ((r * 31 + c * 17) * 2654435761)) >>> 0;
+                    if (mix % 2 === 0) {
+                        ctx.fillRect(margin + c * cellSize, margin + r * cellSize, cellSize - 1, cellSize - 1);
+                    }
+                }
+            }
+        }
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('book-name').value.trim();
+            const phone = document.getElementById('book-phone').value.trim();
+            const workoutId = document.getElementById('book-workout').value;
+            const plan = document.getElementById('book-plan').value;
+            const dayId = document.getElementById('book-day').value;
+            const time = document.getElementById('book-time').value;
+
+            const workout = WORKOUTS_54.find(w => w.id === workoutId) || WORKOUTS_54[0];
+            const dayObj = DAYS_OF_WEEK.find(d => d.id === dayId) || DAYS_OF_WEEK[0];
+            const code = `#APX-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            const booking = {
+                id: `bk_${Date.now()}`,
+                code,
+                name,
+                phone,
+                workoutId: workout.id,
+                workoutTitle: workout.title[currentLang],
+                plan,
+                dayLabel: dayObj.full[currentLang],
+                time
+            };
+
+            userBookings.unshift(booking);
+            try {
+                localStorage.setItem('apex_pulse_bookings_v1', JSON.stringify(userBookings));
+            } catch (e) {}
+
+            updateBookingsBadge();
+            renderBookingsDrawer();
+
+            const form = document.getElementById('booking-form');
+            const qrBox = document.getElementById('booking-qr-result');
+            if (form) form.classList.add('hidden');
+            if (qrBox) qrBox.classList.remove('hidden');
+
+            document.getElementById('qr-pass-code').textContent = code;
+            document.getElementById('qr-pass-details').textContent = `${name} • ${booking.workoutTitle} • ${booking.dayLabel} ${time} (${plan})`;
+            drawQrCodeOnCanvas(document.getElementById('modal-qr-canvas'), `${code}|${name}|${booking.workoutTitle}|${time}`);
+
+            showToast(`${code} — QR-пропуск создан!`);
+        }
+
+        function updateBookingsBadge() {
+            const badge = document.getElementById('bookings-count-badge');
+            if (badge) badge.textContent = String(userBookings.length);
+        }
+
+        function toggleBookingsDrawer(open) {
+            const drawer = document.getElementById('bookings-drawer');
+            if (!drawer) return;
+            if (open) {
+                renderBookingsDrawer();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function deleteBooking(bookingId) {
+            userBookings = userBookings.filter(b => b.id !== bookingId);
+            try {
+                localStorage.setItem('apex_pulse_bookings_v1', JSON.stringify(userBookings));
+            } catch (e) {}
+            updateBookingsBadge();
+            renderBookingsDrawer();
+        }
+
+        function renderBookingsDrawer() {
+            const container = document.getElementById('bookings-list-container');
+            if (!container) return;
+
+            if (userBookings.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-void border border-zinc-800 rounded-2xl p-6 text-center font-mono text-xs text-zinc-400">
+                        ${escapeHtml(I18N[currentLang].drawer_empty)}
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = userBookings.map((b, idx) => {
+                const canvasId = `drawer-qr-${idx}`;
+                return `
+                    <div class="bg-void border-2 border-zinc-700 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs font-black text-lime">${escapeHtml(b.code)}</span>
+                            <button type="button" onclick="deleteBooking('${b.id}')" class="font-mono text-[11px] text-crimson hover:underline">
+                                ${escapeHtml(I18N[currentLang].delete_booking)}
+                            </button>
+                        </div>
+                        <div class="text-sm font-bold text-white">${escapeHtml(b.workoutTitle)}</div>
+                        <div class="font-mono text-[11px] text-zinc-400">${escapeHtml(b.name)} • ${escapeHtml(b.dayLabel)} ${escapeHtml(b.time)} • ${escapeHtml(b.plan)}</div>
+                        <canvas id="${canvasId}" class="bg-white p-2 rounded-xl border border-white"></canvas>
+                    </div>
+                `;
+            }).join('');
+
+            userBookings.forEach((b, idx) => {
+                const c = document.getElementById(`drawer-qr-${idx}`);
+                if (c) drawQrCodeOnCanvas(c, `${b.code}|${b.name}|${b.workoutTitle}|${b.time}`);
+            });
+        }
+
+        // ---------------------------------------------------------------------
+        // K. FLOATING 'APEX AI' CONVERSATIONAL SPORTS ASSISTANT
+        // ---------------------------------------------------------------------
+        function initApexAiWelcome() {
+            if (apexAiMessages.length === 0) {
+                apexAiMessages.push({
+                    role: 'assistant',
+                    isWelcome: true,
+                    html: I18N[currentLang].ai_welcome,
+                    followUps: I18N[currentLang].ai_quick
+                });
+            }
+            renderApexAiMessages();
+        }
+
+        function toggleApexAiChat(forceState) {
+            const win = document.getElementById('apex-ai-window');
+            if (!win) return;
+            apexAiOpen = typeof forceState === 'boolean' ? forceState : !apexAiOpen;
+            if (apexAiOpen) {
+                win.classList.remove('hidden');
+                initApexAiWelcome();
+                renderApexAiQuickPrompts();
+                const input = document.getElementById('apex-ai-input');
+                if (input) setTimeout(() => input.focus(), 60);
+            } else {
+                win.classList.add('hidden');
+            }
+        }
+
+        function toggleApexAiSettings() {
+            const panel = document.getElementById('apex-ai-settings');
+            const input = document.getElementById('apex-ai-key-input');
+            if (!panel) return;
+            panel.classList.toggle('hidden');
+            if (input && !panel.classList.contains('hidden')) {
+                input.value = apexAiApiKey;
+            }
+        }
+
+        function saveApexAiKey() {
+            const input = document.getElementById('apex-ai-key-input');
+            if (!input) return;
+            apexAiApiKey = input.value.trim();
+            try {
+                if (apexAiApiKey) {
+                    localStorage.setItem(APEX_AI_KEY_STORAGE, apexAiApiKey);
+                } else {
+                    localStorage.removeItem(APEX_AI_KEY_STORAGE);
+                }
+            } catch (e) {}
+            updateApexAiEngineBadge();
+            showToast(I18N[currentLang].ai_key_saved);
+        }
+
+        function clearApexAiKey() {
+            apexAiApiKey = '';
+            try {
+                localStorage.removeItem(APEX_AI_KEY_STORAGE);
+            } catch (e) {}
+            const input = document.getElementById('apex-ai-key-input');
+            if (input) input.value = '';
+            updateApexAiEngineBadge();
+            showToast(I18N[currentLang].ai_key_cleared);
+        }
+
+        function updateApexAiEngineBadge() {
+            const el = document.getElementById('apex-ai-engine-status');
+            if (!el) return;
+            el.textContent = apexAiApiKey ? I18N[currentLang].ai_engine_cloud : I18N[currentLang].ai_engine_local;
+        }
+
+        function clearApexAiChat() {
+            apexAiMessages = [];
+            assistantContext = {
+                heightCm: null,
+                weightKg: null,
+                bmi: null,
+                goal: null,
+                topic: null,
+                preferredTime: null,
+                lastWorkoutId: null
+            };
+            initApexAiWelcome();
+            showToast(I18N[currentLang].ai_chat_cleared);
+        }
+
+        function initSpeechRec() {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) return null;
+            const rec = new SpeechRec();
+            rec.continuous = false;
+            rec.interimResults = false;
+            rec.onresult = (ev) => {
+                const spoken = ev?.results?.[0]?.[0]?.transcript || '';
+                const input = document.getElementById('apex-ai-input');
+                if (input && spoken) {
+                    input.value = spoken;
+                    sendApexAiPrompt(spoken);
+                }
+            };
+            rec.onerror = () => stopVoiceInput();
+            rec.onend = () => stopVoiceInput();
+            return rec;
+        }
+
+        function stopVoiceInput() {
+            isListeningSpeech = false;
+            const btn = document.getElementById('apex-ai-mic-btn');
+            if (btn) {
+                btn.classList.remove('bg-crimson', 'text-white', 'animate-pulse');
+                btn.classList.add('bg-surface', 'text-white');
+                btn.textContent = '🎤';
+            }
+        }
+
+        function toggleVoiceInput() {
+            const dict = I18N[currentLang];
+            if (isListeningSpeech && speechRec) {
+                speechRec.stop();
+                stopVoiceInput();
+                return;
+            }
+            if (!speechRec) speechRec = initSpeechRec();
+            if (!speechRec) {
+                showToast(dict.ai_mic_unsupported);
+                return;
+            }
+            speechRec.lang = currentLang === 'en' ? 'en-US' : (currentLang === 'kz' ? 'kk-KZ' : 'ru-RU');
+            isListeningSpeech = true;
+            const btn = document.getElementById('apex-ai-mic-btn');
+            if (btn) {
+                btn.classList.remove('bg-surface');
+                btn.classList.add('bg-crimson', 'text-white', 'animate-pulse');
+                btn.textContent = '⏹';
+            }
+            showToast(dict.ai_mic_listening);
+            try {
+                speechRec.start();
+            } catch (e) {
+                stopVoiceInput();
+            }
+        }
+
+        function renderApexAiQuickPrompts() {
+            const container = document.getElementById('apex-ai-quick-prompts');
+            if (!container) return;
+            const prompts = I18N[currentLang].ai_quick || [];
+            container.innerHTML = prompts.map(p => `
+                <button type="button" onclick="sendApexAiPrompt('${p.replace(/'/g, "\\'")}')" class="shrink-0 bg-void hover:bg-cyber text-zinc-200 hover:text-void font-mono text-[11px] font-bold px-2.5 py-1.5 rounded-lg border border-zinc-700 hover:border-white transition-colors">
+                    ${escapeHtml(p)}
+                </button>
+            `).join('');
+        }
+
+        function renderApexAiMessages() {
+            const container = document.getElementById('apex-ai-messages');
+            if (!container) return;
+            const dict = I18N[currentLang];
+
+            container.innerHTML = apexAiMessages.map(msg => {
+                if (msg.role === 'user') {
+                    return `
+                        <div class="flex justify-end">
+                            <div class="max-w-[85%] bg-lime text-void font-sans font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-2xl rounded-br-sm border-2 border-white">
+                                ${escapeHtml(msg.text)}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const workoutObj = msg.workoutId ? WORKOUTS_54.find(w => w.id === msg.workoutId) : null;
+                const workoutTitle = workoutObj ? workoutObj.title[currentLang] : '';
+
+                const chipsHtml = Array.isArray(msg.followUps) && msg.followUps.length > 0 ? `
+                    <div class="mt-2.5 flex flex-wrap gap-1.5">
+                        ${msg.followUps.map(ch => `
+                            <button type="button" onclick="sendApexAiPrompt('${ch.replace(/'/g, "\\'")}')" class="bg-void/90 hover:bg-solar text-zinc-200 hover:text-void font-mono text-[10px] font-bold px-2.5 py-1 rounded-lg border border-zinc-600 hover:border-white transition-colors">
+                                ${escapeHtml(ch)}
+                            </button>
+                        `).join('')}
+                    </div>
+                ` : '';
+
+                const bookBtnHtml = msg.workoutId ? `
+                    <button type="button" onclick="toggleApexAiChat(false); openBookingWithClass('${msg.workoutId}')" class="mt-2.5 w-full bg-void hover:bg-lime text-lime hover:text-void font-display font-extrabold text-[11px] uppercase py-2 px-3 rounded-xl border border-lime transition-colors flex items-center justify-center gap-1.5 text-left">
+                        <span>⚡</span>
+                        <span class="truncate">${dict.ai_book_cta}${workoutTitle ? `: ${escapeHtml(workoutTitle)}` : ''}</span>
+                    </button>
+                ` : '';
+
+                const navBtnHtml = msg.actionTarget && msg.actionLabelKey ? `
+                    <button type="button" onclick="scrollFromAssistant('${msg.actionTarget}')" class="mt-1.5 w-full bg-surface hover:bg-cyber text-cyber hover:text-void font-mono font-extrabold text-[10px] uppercase py-1.5 px-3 rounded-lg border border-cyber/70 transition-colors">
+                        ${escapeHtml(dict[msg.actionLabelKey])} →
+                    </button>
+                ` : '';
+
+                return `
+                    <div class="flex justify-start">
+                        <div class="max-w-[92%] bg-surfaceLight text-zinc-100 font-sans text-xs sm:text-sm px-3.5 py-2.5 rounded-2xl rounded-bl-sm border border-zinc-700 leading-relaxed">
+                            <div>${msg.html}</div>
+                            ${chipsHtml}
+                            ${bookBtnHtml}
+                            ${navBtnHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (apexAiBusy) {
+                container.innerHTML += `
+                    <div class="flex justify-start">
+                        <div class="bg-surfaceLight text-cyber font-mono text-xs font-bold px-3.5 py-2 rounded-2xl border border-cyber/50 animate-pulse">
+                            ${escapeHtml(dict.ai_thinking)}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function updateConversationContext(query) {
+            const lower = (query || '').toLowerCase();
+
+            if (/утром|утро|таңертең|morning/.test(lower)) assistantContext.preferredTime = 'morning';
+            else if (/днем|днём|күндіз|afternoon|daytime/.test(lower)) assistantContext.preferredTime = 'day';
+            else if (/вечером|вечер|кешке|evening/.test(lower)) assistantContext.preferredTime = 'evening';
+
+            if (/похуд|сброс|жир|арық|weight\s*loss|lose\s*(?:weight|fat)|slim/.test(lower)) {
+                assistantContext.goal = 'loss';
+            } else if (/масс|набр|мышц|бұлшық|muscle|gain|bulk/.test(lower)) {
+                assistantContext.goal = 'gain';
+            } else if (/спин|осанк|арқа|back|posture/.test(lower)) {
+                assistantContext.goal = 'back';
+            } else if (/бокс|мма|единобор|жекпе|fight|boxing|martial/.test(lower)) {
+                assistantContext.goal = 'combat';
+            }
+
+            if (/размин|сустав|мобиль|жылыну|warm[\s-]?up|mobility/.test(lower)) {
+                assistantContext.topic = 'warmup';
+            } else if (/восстанов|крепатур|устал|сон|sleep|recovery|sore|хаммам|саун|массаж|қалпына/.test(lower)) {
+                assistantContext.topic = 'recovery';
+            } else if (/сплит|программ|график|дней в неделю|split|routine|program|бағдарлама/.test(lower)) {
+                assistantContext.topic = 'splits';
+            } else if (/кардио\s*(или|против|vs)|силов|lifting|cardio\s*(?:vs|or)/.test(lower)) {
+                assistantContext.topic = 'cardio_vs_weights';
+            } else if (/плаван|бассейн|кроль|брасс|жүзу|swim|pool|freestyle/.test(lower)) {
+                assistantContext.topic = 'swimming';
+            } else if (/пилатес|реформер|йог|растяж|pilates|yoga|stretch|созылу/.test(lower)) {
+                assistantContext.topic = 'pilates';
+            } else if (/еда|белок|ккал|калор|вод|питани|тамақ|су|protein|diet|nutrition|water|hydrat/.test(lower)) {
+                assistantContext.topic = 'nutrition';
+            }
+        }
+
+        function extractBodyMetricsFromQuery(query) {
+            const lower = (query || '').toLowerCase();
+            const heightMatch = lower.match(/(?:рост|бой|height|см|cm)?\s*(?:[:=]|\s|^)(1[4-9]\d|2[0-1]\d)\s*(?:см|cm)?(?:\s|$|,|\.)/);
+            const weightMatches = Array.from(lower.matchAll(/(?:вес|салмақ|weight|кг|kg)?\s*(?:[:=]|\s|^)(4\d|[5-9]\d|1[0-5]\d)\s*(?:кг|kg)?(?:\s|$|,|\.)/g))
+                .map(m => parseInt(m[1], 10));
+
+            let heightCm = heightMatch ? parseInt(heightMatch[1], 10) : null;
+            let weightKg = null;
+
+            for (const val of weightMatches) {
+                if (!heightCm || val !== heightCm) {
+                    if (val >= 40 && val <= 160) {
+                        weightKg = val;
+                        break;
+                    }
+                }
+            }
+
+            if (!heightCm || !weightKg) {
+                const allNums = Array.from(lower.matchAll(/\b(\d{2,3})\b/g)).map(m => parseInt(m[1], 10));
+                if (!heightCm) heightCm = allNums.find(n => n >= 140 && n <= 215) || null;
+                if (!weightKg) weightKg = allNums.find(n => n >= 40 && n <= 139 && n !== heightCm) || null;
+            }
+
+            if (heightCm && weightKg) {
+                assistantContext.heightCm = heightCm;
+                assistantContext.weightKg = weightKg;
+            }
+
+            const activeH = heightCm || assistantContext.heightCm;
+            const activeW = weightKg || assistantContext.weightKg;
+
+            if (activeH && activeW && (heightCm || weightKg)) {
+                const hM = activeH / 100;
+                const bmi = (activeW / (hM * hM)).toFixed(1);
+                assistantContext.bmi = bmi;
+
+                const wantsLoss = /похуд|сброс|жир|арық|weight\s*loss|lose\s*(?:weight|fat)|slim/.test(lower);
+                const wantsGain = /масс|набр|мышц|бұлшық|muscle|gain|bulk/.test(lower);
+
+                let goalMode = assistantContext.goal || 'balance';
+                if (wantsLoss || (!wantsGain && parseFloat(bmi) >= 24.5)) goalMode = 'loss';
+                else if (wantsGain || parseFloat(bmi) < 19) goalMode = 'gain';
+                assistantContext.goal = goalMode;
+
+                const hSlider = document.getElementById('ai-height-slider');
+                const wSlider = document.getElementById('ai-weight-slider');
+                const tSlider = document.getElementById('ai-target-slider');
+                if (hSlider && wSlider && tSlider) {
+                    hSlider.value = activeH;
+                    wSlider.value = activeW;
+                    if (goalMode === 'loss') {
+                        tSlider.value = Math.max(45, Math.min(activeW - 3, Math.round(22.5 * hM * hM)));
+                        aiGoalId = 'weight_loss';
+                    } else if (goalMode === 'gain') {
+                        tSlider.value = Math.min(130, Math.max(activeW + 5, Math.round(23.5 * hM * hM)));
+                        aiGoalId = 'muscle_gain';
+                    } else {
+                        tSlider.value = activeW;
+                        aiGoalId = 'conditioning';
+                    }
+                    renderAiGoalButtons();
+                    calculateAiPlan();
+                }
+
+                const bmr = (10 * activeW) + (6.25 * activeH) - (5 * 28) + (aiGender === 'male' ? 5 : -161);
+                const tdee = Math.round(bmr * 1.45);
+                const kcalTarget = goalMode === 'loss' ? Math.max(1450, tdee - 420) : (goalMode === 'gain' ? tdee + 340 : tdee);
+                const proteinGrams = Math.round(activeW * (goalMode === 'gain' ? 1.8 : 1.6));
+                const waterLiters = (activeW * 0.033).toFixed(1);
+
+                const recIds = goalMode === 'loss'
+                    ? (parseFloat(bmi) >= 30 ? ['w20', 'w21', 'w28', 'w46'] : ['w39', 'w21', 'w28', 'w38'])
+                    : (goalMode === 'gain' ? ['w1', 'w2', 'w4', 'w9'] : ['w37', 'w19', 'w28', 'w30']);
+
+                assistantContext.lastWorkoutId = recIds[0];
+                const namesList = recIds.map(id => WORKOUTS_54.find(w => w.id === id)?.title[currentLang]).filter(Boolean);
+
+                if (currentLang === 'kz') {
+                    return {
+                        html: `Бой <b>${activeH} см</b>, салмақ <b>${activeW} кг</b> бойынша есеп:<br>• ДСИ (ИМТ): <b>${bmi}</b> • Күндізгі норма: ~<b>${kcalTarget.toLocaleString('ru-RU')} ккал</b>, нәруыз ~<b>${proteinGrams} г</b>, су ~<b>${waterLiters} л</b><br>• Ұсынылатын сабақтар: <b>${namesList.slice(0, 3).join(', ')}</b>.`,
+                        workoutId: recIds[0],
+                        actionTarget: '#ai-builder',
+                        actionLabelKey: 'ai_goto_ai',
+                        followUps: I18N.kz.ai_quick
+                    };
+                }
+                if (currentLang === 'en') {
+                    return {
+                        html: `Plan for <b>${activeH} cm</b> and <b>${activeW} kg</b>:<br>• BMI: <b>${bmi}</b> • Target: ~<b>${kcalTarget.toLocaleString('en-US')} kcal/day</b>, protein ~<b>${proteinGrams}g</b>, water ~<b>${waterLiters}L</b><br>• Top classes: <b>${namesList.slice(0, 3).join(', ')}</b>.`,
+                        workoutId: recIds[0],
+                        actionTarget: '#ai-builder',
+                        actionLabelKey: 'ai_goto_ai',
+                        followUps: I18N.en.ai_quick
+                    };
+                }
+                return {
+                    html: `Расчет для <b>${activeH} см</b> и <b>${activeW} кг</b>:<br>• ИМТ: <b>${bmi}</b> • Ориентир: ~<b>${kcalTarget.toLocaleString('ru-RU')} ккал/день</b>, белок ~<b>${proteinGrams} г</b>, воды ~<b>${waterLiters} л</b><br>• Подходящие занятия: <b>${namesList.slice(0, 3).join(', ')}</b>.`,
+                    workoutId: recIds[0],
+                    actionTarget: '#ai-builder',
+                    actionLabelKey: 'ai_goto_ai',
+                    followUps: I18N.ru.ai_quick
+                };
+            }
+            return null;
+        }
+
+        function matchWorkoutIdFromText(text) {
+            const q = (text || '').toLowerCase();
+            if (/бассейн|плаван|жүзу|swim|pool/.test(q)) { assistantContext.lastWorkoutId = 'w19'; return 'w19'; }
+            if (/пилатес|pilates|реформер/.test(q)) { assistantContext.lastWorkoutId = 'w28'; return 'w28'; }
+            if (/бокс|boxing/.test(q)) { assistantContext.lastWorkoutId = 'w10'; return 'w10'; }
+            if (/мма|mma|единобор|жекпе|fight/.test(q)) { assistantContext.lastWorkoutId = 'w13'; return 'w13'; }
+            if (/спин|осанк|арқа|back|posture/.test(q)) { assistantContext.lastWorkoutId = 'w7'; return 'w7'; }
+            if (/йог|yoga|растяж|созылу|stretch/.test(q)) { assistantContext.lastWorkoutId = 'w30'; return 'w30'; }
+            if (/сайкл|cycle|кардио|похуд|жир|арық|weight|fat/.test(q)) { assistantContext.lastWorkoutId = 'w39'; return 'w39'; }
+            if (/хаммам|саун|спа|spa|массаж|восстанов/.test(q)) { assistantContext.lastWorkoutId = 'w46'; return 'w46'; }
+            return assistantContext.lastWorkoutId || 'w1';
+        }
+
+        function generateLocalSportsResponse(userQuery) {
+            updateConversationContext(userQuery);
+            const metricRes = extractBodyMetricsFromQuery(userQuery);
+            if (metricRes) return metricRes;
+
+            const q = (userQuery || '').toLowerCase();
+
+            if (assistantContext.topic === 'warmup' || /размин|сустав|мобиль|жылыну|warm[\s-]?up|mobility/.test(q)) {
+                return {
+                    html: currentLang === 'en'
+                        ? `<b>8–10 min Warm-Up:</b> 3–4 min light row/bike, joint circles (shoulders, spine, hips, ankles), and 1–2 light ramp-up sets.`
+                        : currentLang === 'kz'
+                        ? `<b>8–10 минуттық разминка:</b> 3–4 мин жеңіл кардио, буын қозғалыстары және 1–2 жеңіл дайындық тәсілі.`
+                        : `<b>Разминка за 8–10 минут:</b> 3–4 мин легкого кардио (гребля/байк), суставная разминка (плечи, грудной отдел, тазобедренные, голеностоп) и 1–2 подводящих подхода перед рабочими.`,
+                    workoutId: 'w34',
+                    actionTarget: '#catalog',
+                    actionLabelKey: 'ai_goto_schedule',
+                    followUps: I18N[currentLang].ai_quick
+                };
+            }
+
+            if (assistantContext.topic === 'recovery' || /восстанов|крепатур|устал|сон|sleep|recovery|sore|хаммам|саун|массаж|қалпына/.test(q)) {
+                return {
+                    html: currentLang === 'en'
+                        ? `<b>Recovery Tips:</b> Aim for 7.5–9 hours of sleep, stay hydrated, use light movement on sore days, and visit our <b>Turkish Hammam</b> or <b>Finnish Sauna</b>.`
+                        : currentLang === 'kz'
+                        ? `<b>Қалпына келу:</b> 7.5–9 сағат ұйқы, су режимі, жеңіл қозғалыс және <b>Хаммам</b> мен <b>Сауна</b> бұлшықетті жақсы босаңсытады.`
+                        : `<b>Восстановление и сон:</b> спите 7.5–9 часов, пейте достаточно воды, подключайте легкую активность (бассейн 25м, МФР, растяжка) и посещайте <b>Турецкий хаммам</b> или <b>Сауну</b>.`,
+                    workoutId: 'w46',
+                    actionTarget: '#catalog',
+                    actionLabelKey: 'ai_goto_schedule',
+                    followUps: I18N[currentLang].ai_quick
+                };
+            }
+
+            if (assistantContext.topic === 'splits' || /сплит|программ|график|split|routine|program|бағдарлама/.test(q)) {
+                return {
+                    html: currentLang === 'en'
+                        ? `<b>3-Day Split:</b> Day 1 — Push & Core; Day 2 — Pull, Back & Posture; Day 3 — Legs + Cycling or 25m Pool.`
+                        : currentLang === 'kz'
+                        ? `<b>3 күндік сплит:</b> 1-күн — Кеуде, иық, кор; 2-күн — Арқа және қалып; 3-күн — Аяқ + сайклинг немесе бассейн.`
+                        : `<b>Сплит на 3 дня в неделю:</b> День 1 — жимовые + кор; День 2 — спина, тяги и осанка; День 3 — ноги + сайклинг, функционал или бассейн 25м.`,
+                    workoutId: 'w1',
+                    actionTarget: '#schedule',
+                    actionLabelKey: 'ai_goto_schedule',
+                    followUps: I18N[currentLang].ai_quick
+                };
+            }
+
+            if (assistantContext.topic === 'cardio_vs_weights' || /кардио\s*(или|против|vs)|силов|lifting|cardio\s*(?:vs|or)/.test(q)) {
+                return {
+                    html: currentLang === 'en'
+                        ? `<b>Cardio vs. Strength:</b> Strength training builds/preserves muscle and shape; cardio boosts heart stamina and extra burn. Combine both during the week.`
+                        : currentLang === 'kz'
+                        ? `<b>Кардио әлде күш жаттығулары:</b> Күш жаттығулары бұлшықет пішінін сақтайды, кардио төзімділікті арттырады. Екеуін қатар алып жүрген тиімді.`
+                        : `<b>Кардио против силовых:</b> силовые тренировки укрепляют мышцы и рельеф, а кардио развивает выносливость и увеличивает расход калорий. Лучший вариант — сочетать оба формата в течение недели.`,
+                    workoutId: 'w39',
+                    actionTarget: '#ai-builder',
+                    actionLabelKey: 'ai_goto_ai',
+                    followUps: I18N[currentLang].ai_quick
+                };
+            }
+
+            if (assistantContext.topic === 'swimming' || assistantContext.topic === 'pilates' || /плаван|бассейн|жүзу|swim|pool|пилатес|pilates|йог|yoga|растяж/.test(q)) {
+                return {
+                    html: currentLang === 'en'
+                        ? `Our <b>25m pool (+28°C)</b>, <b>Reformer Pilates</b>, and <b>Yoga/Stretch</b> classes run daily and are included in <b>ALL INCLUSIVE</b>.`
+                        : currentLang === 'kz'
+                        ? `<b>25м бассейн (+28°C)</b>, <b>Реформер пилатес</b> және <b>Йога/Созылу</b> сабақтары күн сайын өтеді және <b>ALL INCLUSIVE</b> тарифіне кіреді.`
+                        : `В <b>APEX PULSE // AKTAU</b> работают бассейн 25м (+28°C), студия <b>Пилатеса на реформерах</b> и занятия по йоге/растяжке. Всё включено в тариф <b>ALL INCLUSIVE</b> (от 13 300 ₸/мес).`,
+                    workoutId: 'w28',
+                    actionTarget: '#catalog',
+                    actionLabelKey: 'ai_goto_schedule',
+                    followUps: I18N[currentLang].ai_quick
+                };
+            }
+
+            if (/цен|абонемент|стоит|баға|price|cost|тариф|1800|1 800/.test(q)) {
+                return {
+                    html: currentLang === 'en'
+                        ? `Pricing in Aktau: <b>START</b> from 6,900 ₸/mo (9,900 ₸ for 1 mo), <b>ALL INCLUSIVE</b> from 13,300 ₸/mo (19,000 ₸ for 1 mo), <b>PRO + COACH</b> from 22,400 ₸/mo, single drop-in <b>1,800 ₸</b>.`
+                        : currentLang === 'kz'
+                        ? `Ақтаудағы бағалар: <b>START</b> — 6 900 ₸/айдан (1 айға 9 900 ₸), <b>ALL INCLUSIVE</b> — 13 300 ₸/айдан (19 000 ₸), <b>PRO + COACH</b> — 22 400 ₸/айдан, бір реттік кіру — <b>1 800 ₸</b>.`
+                        : `Цены в <b>APEX PULSE // AKTAU</b>: <b>START</b> от 6 900 ₸/мес (9 900 ₸ за 1 мес), <b>ALL INCLUSIVE</b> от 13 300 ₸/мес (19 000 ₸ за 1 мес), <b>PRO + COACH</b> от 22 400 ₸/мес, разовый визит — <b>1 800 ₸</b>.`,
+                    workoutId: 'w21',
+                    actionTarget: '#pricing',
+                    actionLabelKey: 'ai_goto_pricing',
+                    followUps: I18N[currentLang].ai_quick
+                };
+            }
+
+            return {
+                html: currentLang === 'en'
+                    ? `I can help with workout splits, warm-ups, recovery, cardio vs. lifting, or picking from our <b>54 classes</b> at <b>APEX PULSE // AKTAU</b>.`
+                    : currentLang === 'kz'
+                    ? `Мен сплит, разминка, қалпына келу, кардио мен күш жаттығулары және <b>APEX PULSE // AKTAU</b> клубындағы <b>54 сабақ</b> бойынша кеңес беремін.`
+                    : `Я помогу подобрать тренировку из <b>54 занятий</b>, собрать сплит, разобрать разминку, восстановление, кардио против силовых или рассчитать цель по росту и весу.`,
+                workoutId: 'w1',
+                actionTarget: '#ai-builder',
+                actionLabelKey: 'ai_goto_ai',
+                followUps: I18N[currentLang].ai_quick
+            };
+        }
+
+        async function callAssistantCloudApi(userText, maxRetries = 2) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apexAiApiKey)}`;
+            const systemInstruction = `You are APEX AI, a sports coach assistant for APEX PULSE // AKTAU gym in Aktau, Kazakhstan (open 24/7, 54 classes across 6 categories: Strength/Iron, Martial Arts, 25m Pool, Pilates/Yoga/Mobility, Cardio/Functional, Recovery/SPA/Hammam). Keep a friendly multi-turn sports conversation in ${currentLang.toUpperCase()}. Context: ${JSON.stringify(assistantContext)}.`;
+
+            const payload = {
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                contents: [{ role: 'user', parts: [{ text: userText }] }]
+            };
+
+            let delayMs = 700;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!txt) throw new Error('Empty response');
+                    return txt;
+                } catch (err) {
+                    if (attempt === maxRetries) throw err;
+                    await new Promise(r => setTimeout(r, delayMs));
+                    delayMs *= 2;
+                }
+            }
+        }
+
+        async function sendApexAiPrompt(text) {
+            const clean = (text || '').trim();
+            if (!clean || apexAiBusy) return;
+
+            if (!apexAiOpen) toggleApexAiChat(true);
+
+            updateConversationContext(clean);
+            apexAiMessages.push({ role: 'user', text: clean });
+            apexAiBusy = true;
+            renderApexAiMessages();
+            extractBodyMetricsFromQuery(clean);
+
+            try {
+                if (apexAiApiKey) {
+                    const reply = await callAssistantCloudApi(clean);
+                    apexAiMessages.push({
+                        role: 'assistant',
+                        html: formatAssistantText(reply),
+                        workoutId: matchWorkoutIdFromText(clean + ' ' + reply),
+                        actionTarget: '#ai-builder',
+                        actionLabelKey: 'ai_goto_ai',
+                        followUps: I18N[currentLang].ai_quick
+                    });
+                } else {
+                    const localRes = generateLocalSportsResponse(clean);
+                    apexAiMessages.push({
+                        role: 'assistant',
+                        html: localRes.html,
+                        workoutId: localRes.workoutId,
+                        actionTarget: localRes.actionTarget,
+                        actionLabelKey: localRes.actionLabelKey,
+                        followUps: localRes.followUps
+                    });
+                }
+            } catch (e) {
+                const localRes = generateLocalSportsResponse(clean);
+                apexAiMessages.push({
+                    role: 'assistant',
+                    html: localRes.html,
+                    workoutId: localRes.workoutId,
+                    actionTarget: localRes.actionTarget,
+                    actionLabelKey: localRes.actionLabelKey,
+                    followUps: localRes.followUps
+                });
+            } finally {
+                apexAiBusy = false;
+                renderApexAiMessages();
+            }
+        }
+
+        function handleApexAiSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('apex-ai-input');
+            if (!input) return;
+            const val = input.value;
+            input.value = '';
+            sendApexAiPrompt(val);
+        }
+
+        // ---------------------------------------------------------------------
+        // L. INITIALIZATION
+        // ---------------------------------------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            setAiGender(aiGender);
+            setBillingPeriod(activeBillingPeriod);
+            setLanguage(currentLang);
+            updateBookingsBadge();
+            initApexAiWelcome();
+
+            // Close modal on backdrop click
+            const modal = document.getElementById('booking-modal');
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeBookingModal();
+                });
+            }
+
+            // Close bookings drawer on backdrop click
+            const drawer = document.getElementById('bookings-drawer');
+            if (drawer) {
+                drawer.addEventListener('click', (e) => {
+                    if (e.target === drawer) toggleBookingsDrawer(false);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
